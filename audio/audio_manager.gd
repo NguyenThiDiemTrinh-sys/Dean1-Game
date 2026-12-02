@@ -12,12 +12,16 @@ func _ready():
 	process_mode = Node.PROCESS_MODE_ALWAYS
 
 	bgm_player = AudioStreamPlayer.new()
-	bgm_player.volume_db = -15.0
 	add_child(bgm_player)
 
 func play_bgm(music: AudioStream):
 	if bgm_player.stream == music and bgm_player.playing:
 		return
+
+	if music == BOSS_BGM:
+		bgm_player.volume_db = -23.0
+	else:
+		bgm_player.volume_db = -15.0
 
 	bgm_player.stream = music
 	bgm_player.play()
