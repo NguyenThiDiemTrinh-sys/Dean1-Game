@@ -1,12 +1,42 @@
 [gd_scene format=3 uid="uid://dwa86aqtxfla"]
 
 [ext_resource type="Script" uid="uid://ipix7tt1bpr" path="res://tutorial.gd" id="1_yb1ct"]
+[ext_resource type="Texture2D" uid="uid://1lnvx7iinqlk" path="res://ui/buttons/button_normal.png" id="2_5mrt3"]
 [ext_resource type="FontFile" uid="uid://bdix12ldp8il6" path="res://fonts/PottaOne-Regular.ttf" id="2_ehuit"]
+[ext_resource type="Texture2D" uid="uid://wotibqr8nrov" path="res://ui/arrows/arrow_normal1.png" id="3_rwowx"]
+[ext_resource type="Texture2D" uid="uid://gg7drmr7g58e" path="res://ui/buttons/button_normal2.png" id="4_5mrt3"]
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ya3t2"]
-bg_color = Color(0.9882353, 0.69803923, 0.41568628, 1)
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_g28q7"]
+texture = ExtResource("2_5mrt3")
+texture_margin_left = 16.0
+texture_margin_top = 16.0
+texture_margin_right = 16.0
+texture_margin_bottom = 16.0
 
 [sub_resource type="Theme" id="Theme_ya3t2"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_j3pel"]
+texture = ExtResource("4_5mrt3")
+texture_margin_left = 16.0
+texture_margin_top = 16.0
+texture_margin_right = 16.0
+texture_margin_bottom = 16.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_rwowx"]
+texture = ExtResource("4_5mrt3")
+texture_margin_left = 16.0
+texture_margin_top = 16.0
+texture_margin_right = 16.0
+texture_margin_bottom = 16.0
+modulate_color = Color(0.54901963, 0.20784314, 0.21568628, 1)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_hu44a"]
+texture = ExtResource("4_5mrt3")
+texture_margin_left = 16.0
+texture_margin_top = 16.0
+texture_margin_right = 16.0
+texture_margin_bottom = 16.0
+modulate_color = Color(0.86033434, 0.62952715, 0.48577297, 1)
 
 [node name="Tutorial" type="CanvasLayer" unique_id=1062111970]
 process_mode = 2
@@ -27,13 +57,13 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -380.0
-offset_top = -240.0
-offset_right = 380.0
-offset_bottom = 240.0
+offset_left = -398.0
+offset_top = -248.0
+offset_right = 398.0
+offset_bottom = 248.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_ya3t2")
+theme_override_styles/panel = SubResource("StyleBoxTexture_g28q7")
 
 [node name="VideoStreamPlayer" type="VideoStreamPlayer" parent="Panel" unique_id=1766374270]
 layout_mode = 1
@@ -56,13 +86,18 @@ layout_mode = 1
 anchors_preset = 4
 anchor_top = 0.5
 anchor_bottom = 0.5
-offset_left = 36.0
-offset_top = -30.0
-offset_right = 86.0
-offset_bottom = 30.0
+offset_left = 27.0
+offset_top = -36.0
+offset_right = 99.0
+offset_bottom = 36.0
 grow_vertical = 2
+pivot_offset_ratio = Vector2(0.5, 0.5)
+theme_override_colors/icon_pressed_color = Color(0.9, 0.72405, 0.69299996, 1)
+theme_override_constants/icon_max_width = 64
 theme_override_font_sizes/font_size = 36
-text = "<"
+icon = ExtResource("3_rwowx")
+flat = true
+icon_alignment = 1
 
 [node name="NextButton" type="Button" parent="Panel" unique_id=722849741]
 layout_mode = 1
@@ -71,14 +106,18 @@ anchor_left = 1.0
 anchor_top = 0.5
 anchor_right = 1.0
 anchor_bottom = 0.5
-offset_left = -82.0
-offset_top = -30.0
-offset_right = -32.0
-offset_bottom = 30.0
+offset_left = -98.0
+offset_top = -36.0
+offset_right = -26.0
+offset_bottom = 36.0
 grow_horizontal = 0
 grow_vertical = 2
+scale = Vector2(-1, -1)
+pivot_offset_ratio = Vector2(0.5, 0.5)
+theme_override_colors/icon_pressed_color = Color(0.9, 0.72405, 0.69299996, 1)
 theme_override_font_sizes/font_size = 36
-text = ">"
+icon = ExtResource("3_rwowx")
+flat = true
 
 [node name="DescriptionLabel" type="Label" parent="Panel" unique_id=672310683]
 layout_mode = 1
@@ -88,9 +127,9 @@ anchor_top = 1.0
 anchor_right = 0.5
 anchor_bottom = 1.0
 offset_left = -320.0
-offset_top = -78.0
+offset_top = -88.0
 offset_right = 320.0
-offset_bottom = -8.0
+offset_bottom = -18.0
 grow_horizontal = 2
 grow_vertical = 0
 theme_override_fonts/font = ExtResource("2_ehuit")
@@ -108,9 +147,9 @@ anchor_top = 1.0
 anchor_right = 0.5
 anchor_bottom = 1.0
 offset_left = -64.0
-offset_top = -106.0
+offset_top = -120.0
 offset_right = 136.0
-offset_bottom = -66.0
+offset_bottom = -80.0
 grow_horizontal = 2
 grow_vertical = 0
 theme_override_constants/separation = 15
@@ -120,11 +159,14 @@ layout_mode = 1
 anchors_preset = 1
 anchor_left = 1.0
 anchor_right = 1.0
-offset_left = -87.0
+offset_left = -125.0
 offset_top = 16.0
 offset_right = -28.0
-offset_bottom = 57.0
+offset_bottom = 83.0
 grow_horizontal = 0
 theme_override_fonts/font = ExtResource("2_ehuit")
 theme_override_font_sizes/font_size = 22
+theme_override_styles/normal = SubResource("StyleBoxTexture_j3pel")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_rwowx")
+theme_override_styles/hover = SubResource("StyleBoxTexture_hu44a")
 text = "Skip"

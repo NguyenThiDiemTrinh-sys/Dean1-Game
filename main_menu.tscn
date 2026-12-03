@@ -2,12 +2,33 @@
 
 [ext_resource type="FontFile" uid="uid://bdix12ldp8il6" path="res://fonts/PottaOne-Regular.ttf" id="1_06t4h"]
 [ext_resource type="Script" uid="uid://dx4eodjx2ay7h" path="res://main_menu.gd" id="1_7vrkn"]
+[ext_resource type="Texture2D" uid="uid://1lnvx7iinqlk" path="res://ui/buttons/button_normal.png" id="3_fu7sn"]
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ya3t2"]
-bg_color = Color(0.92941177, 0.41960785, 0.14901961, 1)
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_4blpb"]
+texture = ExtResource("3_fu7sn")
+texture_margin_left = 16.0
+texture_margin_top = 16.0
+texture_margin_right = 16.0
+texture_margin_bottom = 16.0
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xbp1l"]
-bg_color = Color(0.92941177, 0.41960785, 0.14901961, 1)
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_fu7sn"]
+load_path = "res://.godot/imported/button_normal.png-088ff5984dcacc41e5fd9828dd0c2203.ctex"
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_jix8l"]
+texture = SubResource("CompressedTexture2D_fu7sn")
+texture_margin_left = 16.0
+texture_margin_top = 16.0
+texture_margin_right = 16.0
+texture_margin_bottom = 16.0
+modulate_color = Color(0.48235294, 0.1254902, 0.18431373, 1)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_glbon"]
+texture = ExtResource("3_fu7sn")
+texture_margin_left = 16.0
+texture_margin_top = 16.0
+texture_margin_right = 16.0
+texture_margin_bottom = 16.0
+modulate_color = Color(0.54901963, 0.20784314, 0.21568628, 1)
 
 [node name="MainMenu" type="Control" unique_id=513352647]
 layout_mode = 3
@@ -55,18 +76,24 @@ horizontal_alignment = 1
 custom_minimum_size = Vector2(200, 60)
 layout_mode = 2
 size_flags_horizontal = 4
+theme_override_colors/font_color = Color(0.54901963, 0.20784314, 0.21568628, 1)
 theme_override_fonts/font = ExtResource("1_06t4h")
 theme_override_font_sizes/font_size = 35
-theme_override_styles/normal = SubResource("StyleBoxFlat_ya3t2")
+theme_override_styles/normal = SubResource("StyleBoxTexture_4blpb")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_jix8l")
+theme_override_styles/hover = SubResource("StyleBoxTexture_glbon")
 text = "Play"
 
 [node name="Setting" type="Button" parent="VBoxContainer" unique_id=777191090]
 custom_minimum_size = Vector2(200, 60)
 layout_mode = 2
 size_flags_horizontal = 4
+theme_override_colors/font_color = Color(0.54901963, 0.20784314, 0.21568628, 1)
 theme_override_fonts/font = ExtResource("1_06t4h")
 theme_override_font_sizes/font_size = 35
-theme_override_styles/normal = SubResource("StyleBoxFlat_xbp1l")
+theme_override_styles/normal = SubResource("StyleBoxTexture_4blpb")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_jix8l")
+theme_override_styles/hover = SubResource("StyleBoxTexture_glbon")
 text = "Setting"
 
 [connection signal="pressed" from="VBoxContainer/Play" to="." method="_on_play_pressed"]
