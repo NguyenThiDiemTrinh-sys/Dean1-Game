@@ -8,10 +8,11 @@ const GAMEPLAY_BGM = preload("res://audio/bgm/gameplay.mp3")
 
 var bgm_player: AudioStreamPlayer
 
-func _ready():
+func _ready():	
 	process_mode = Node.PROCESS_MODE_ALWAYS
 
 	bgm_player = AudioStreamPlayer.new()
+	bgm_player.bus = "Music"
 	add_child(bgm_player)
 
 func play_bgm(music: AudioStream):

@@ -1,5 +1,7 @@
 extends Control
 
+const SETTING_SCENE = preload("res://setting_menu.tscn")
+
 func _ready() -> void:
 	AudioManager.play_menu()
 
@@ -8,4 +10,5 @@ func _on_play_pressed() -> void:
 
 
 func _on_setting_pressed() -> void:
-	print("Đã bấm Setting (Chức năng đang phát triển!)") #để tạm nữa sửa sau
+	var setting_menu = SETTING_SCENE.instantiate()
+	add_child(setting_menu)
