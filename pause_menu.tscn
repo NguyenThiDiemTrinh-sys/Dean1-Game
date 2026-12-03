@@ -2,21 +2,38 @@
 
 [ext_resource type="FontFile" uid="uid://bdix12ldp8il6" path="res://fonts/PottaOne-Regular.ttf" id="1_hdmo1"]
 [ext_resource type="Script" uid="uid://cl182uh735f2j" path="res://pause_menu.gd" id="1_nwcfo"]
+[ext_resource type="Texture2D" uid="uid://1lnvx7iinqlk" path="res://ui/buttons/button_normal.png" id="2_p81d2"]
+[ext_resource type="Texture2D" uid="uid://gg7drmr7g58e" path="res://ui/buttons/button_normal2.png" id="4_2nc7s"]
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_nwcfo"]
-bg_color = Color(0.9882353, 0.69803923, 0.41568628, 1)
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_j3pel"]
+texture = ExtResource("2_p81d2")
+texture_margin_left = 16.0
+texture_margin_top = 16.0
+texture_margin_right = 16.0
+texture_margin_bottom = 16.0
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hdmo1"]
-bg_color = Color(0.92941177, 0.41960785, 0.14901961, 1)
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_g28q7"]
+texture = ExtResource("4_2nc7s")
+texture_margin_left = 16.0
+texture_margin_top = 16.0
+texture_margin_right = 16.0
+texture_margin_bottom = 16.0
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_05uyy"]
-bg_color = Color(0.92941177, 0.41960785, 0.14901961, 1)
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_rwowx"]
+texture = ExtResource("4_2nc7s")
+texture_margin_left = 16.0
+texture_margin_top = 16.0
+texture_margin_right = 16.0
+texture_margin_bottom = 16.0
+modulate_color = Color(0.54901963, 0.20784314, 0.21568628, 1)
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_p81d2"]
-bg_color = Color(0.92941177, 0.41960785, 0.14901961, 1)
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2nc7s"]
-bg_color = Color(0.92941177, 0.41960785, 0.14901961, 1)
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_hu44a"]
+texture = ExtResource("4_2nc7s")
+texture_margin_left = 16.0
+texture_margin_top = 16.0
+texture_margin_right = 16.0
+texture_margin_bottom = 16.0
+modulate_color = Color(0.86033434, 0.62952715, 0.48577297, 1)
 
 [node name="PauseMenu" type="CanvasLayer" unique_id=182357874]
 process_mode = 3
@@ -38,12 +55,12 @@ anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
 offset_left = -210.0
-offset_top = -220.0
+offset_top = -237.0
 offset_right = 210.0
-offset_bottom = 220.0
+offset_bottom = 231.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_nwcfo")
+theme_override_styles/panel = SubResource("StyleBoxTexture_j3pel")
 
 [node name="VBoxContainer" type="VBoxContainer" parent="Panel" unique_id=1575112528]
 layout_mode = 1
@@ -51,51 +68,61 @@ anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 offset_left = 32.0
-offset_top = 35.0
+offset_top = 19.5
 offset_right = -30.0
+offset_bottom = -6.5
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_constants/separation = 18
+theme_override_constants/separation = 14
 
 [node name="Label" type="Label" parent="Panel/VBoxContainer" unique_id=2022503509]
 layout_mode = 2
 size_flags_horizontal = 4
+theme_override_colors/font_color = Color(0.54901963, 0.20784314, 0.21568628, 1)
 theme_override_fonts/font = ExtResource("1_hdmo1")
 theme_override_font_sizes/font_size = 46
 text = "PAUSED"
 
 [node name="ResumeButton" type="Button" parent="Panel/VBoxContainer" unique_id=1613769483]
-custom_minimum_size = Vector2(240, 52)
+custom_minimum_size = Vector2(200, 52)
 layout_mode = 2
 size_flags_horizontal = 4
 theme_override_fonts/font = ExtResource("1_hdmo1")
 theme_override_font_sizes/font_size = 28
-theme_override_styles/normal = SubResource("StyleBoxFlat_hdmo1")
+theme_override_styles/normal = SubResource("StyleBoxTexture_g28q7")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_rwowx")
+theme_override_styles/hover = SubResource("StyleBoxTexture_hu44a")
 text = "Resume"
 
 [node name="SettingButton" type="Button" parent="Panel/VBoxContainer" unique_id=1704834869]
-custom_minimum_size = Vector2(240, 52)
+custom_minimum_size = Vector2(200, 52)
 layout_mode = 2
 size_flags_horizontal = 4
 theme_override_fonts/font = ExtResource("1_hdmo1")
 theme_override_font_sizes/font_size = 28
-theme_override_styles/normal = SubResource("StyleBoxFlat_05uyy")
+theme_override_styles/normal = SubResource("StyleBoxTexture_g28q7")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_rwowx")
+theme_override_styles/hover = SubResource("StyleBoxTexture_hu44a")
 text = "Setting"
 
 [node name="RetryButton" type="Button" parent="Panel/VBoxContainer" unique_id=934482919]
-custom_minimum_size = Vector2(240, 52)
+custom_minimum_size = Vector2(200, 52)
 layout_mode = 2
 size_flags_horizontal = 4
 theme_override_fonts/font = ExtResource("1_hdmo1")
 theme_override_font_sizes/font_size = 28
-theme_override_styles/normal = SubResource("StyleBoxFlat_p81d2")
+theme_override_styles/normal = SubResource("StyleBoxTexture_g28q7")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_rwowx")
+theme_override_styles/hover = SubResource("StyleBoxTexture_hu44a")
 text = "Retry"
 
 [node name="MainMenuButton" type="Button" parent="Panel/VBoxContainer" unique_id=202285589]
-custom_minimum_size = Vector2(240, 52)
+custom_minimum_size = Vector2(200, 52)
 layout_mode = 2
 size_flags_horizontal = 4
 theme_override_fonts/font = ExtResource("1_hdmo1")
 theme_override_font_sizes/font_size = 28
-theme_override_styles/normal = SubResource("StyleBoxFlat_2nc7s")
+theme_override_styles/normal = SubResource("StyleBoxTexture_g28q7")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_rwowx")
+theme_override_styles/hover = SubResource("StyleBoxTexture_hu44a")
 text = "Main Menu"
