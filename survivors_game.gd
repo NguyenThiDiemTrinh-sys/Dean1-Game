@@ -18,6 +18,8 @@ var item_book_scene = preload("res://item/item_book.tscn")
 @onready var dungeon_map= $DungeonMap
 @onready var boss_timer = $BossTimer
 @onready var boss_progress_bar = $UI/BossProgressBar
+@onready var book_spawn_point = $BookSpawnPoint
+@onready var boss_spawn_point = $BossSpawnPoint
 
 var is_drawing = false
 var stroke_points = [] #mảng lưu trữ toạ độ của nét vẽ
@@ -193,8 +195,8 @@ func _on_boss_timer_timeout() -> void:
 	
 	if is_instance_valid(player):
 		var summon_book = item_book_scene.instantiate()
-		summon_book.global_position = player.global_position + Vector2(0, -180)
-		summon_book.make_attract_mode() # Bật hiệu ứng to, chớp sáng & chữ vàng
+		summon_book.global_position = book_spawn_point.global_position
+		summon_book.make_attract_mode() 
 		
 		summon_book.book_picked_up.connect(_on_summon_book_picked_up)
 		add_child(summon_book)
@@ -241,7 +243,7 @@ func _on_summon_book_picked_up() -> void:
 			cam_tween.tween_property(camera, "zoom", Vector2(0.35, 0.35), 1.5).set_trans(Tween.TRANS_SINE)
 			
 		var new_boss = boss_scene.instantiate()
-		new_boss.global_position = player.global_position + Vector2(0, -1200)
+		new_boss.global_position = boss_spawn_point.global_position
 		new_boss.boss_defeated.connect(_on_boss_defeated)
 		
 		call_deferred("add_child", new_boss)

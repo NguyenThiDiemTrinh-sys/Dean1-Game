@@ -9,7 +9,7 @@
 [ext_resource type="Texture2D" uid="uid://bmo5851uy0hth" path="res://decorations/banner_red.png" id="7_eow3j"]
 [ext_resource type="Texture2D" uid="uid://4dsp826gfaa7" path="res://decorations/window.png" id="8_j5wjh"]
 [ext_resource type="FontFile" uid="uid://bdix12ldp8il6" path="res://fonts/PottaOne-Regular.ttf" id="9_potta"]
-[ext_resource type="PackedScene" uid="uid://dwa86aqtxfla" path="res://tutorial.tscn" id="10_hve3p"]
+[ext_resource type="PackedScene" uid="uid://dqmd4ho8yb336" path="res://tutorial.tscn" id="10_hve3p"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ya3t2"]
 bg_color = Color(0.1, 0.1, 0.1, 0.7)
@@ -391,7 +391,7 @@ scale = Vector2(4.7187514, 4.343755)
 texture = SubResource("GradientTexture2D_rf7yd")
 
 [node name="BossTimer" type="Timer" parent="." unique_id=561499950]
-wait_time = 180.0
+wait_time = 30.0
 one_shot = true
 autostart = true
 
@@ -462,6 +462,12 @@ theme_override_styles/normal = SubResource("StyleBoxFlat_j0vtg")
 text = "Main Menu"
 
 [node name="Tutorial" parent="." unique_id=1062111970 instance=ExtResource("10_hve3p")]
+
+[node name="BookSpawnPoint" type="Marker2D" parent="." unique_id=41987543]
+position = Vector2(509, -956)
+
+[node name="BossSpawnPoint" type="Marker2D" parent="." unique_id=1753567155]
+position = Vector2(514, -7042)
 
 [connection signal="timeout" from="SpawnTimer" to="." method="_on_spawn_timer_timeout"]
 [connection signal="pressed" from="GameOver/RetryButton" to="." method="_on_retry_button_pressed"]

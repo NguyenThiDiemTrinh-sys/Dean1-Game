@@ -35,6 +35,9 @@ enum LaserState { NONE, WARNING, FIRING }
 var laser_state = LaserState.NONE
 var laser_direction = Vector2.ZERO
 
+@export var wake_distance = 850.0 #chờ player đi vào mới di chuyển
+var is_awake = false              
+
 func _ready():
 	%Slime.play_walk()
 	generate_symbols(6)
@@ -42,7 +45,13 @@ func _ready():
 func _physics_process(delta):
 	if not is_instance_valid(player):
 		return
-		
+	
+	if not is_awake:
+		velocity = Vector2.ZERO
+		if global_position.distance_to(player.global_position) <= wake_distance:
+			wake_up()
+		return
+	
 	if current_state == State.PHASE_3:
 		velocity = Vector2.ZERO
 		if laser_state == LaserState.FIRING: #kiểm tra player có đứng trong vùng của laser không
@@ -81,6 +90,11 @@ func _physics_process(delta):
 				move_state = MoveState.CHASE
 				action_timer = 3.0
 
+func wake_up():
+	is_awake = true
+	action_timer = 3.0 #sau 3 giây mới dash
+	print("=== BOSS ĐÃ TỈNH DẬY! BẮT ĐẦU CHIẾN ĐẤU! ===")
+
 func _draw():#ve do khien cho boss khi con quai nho vs duong canh bao, tia laser (nua sua sau)
 	if is_invulnerable:
 		draw_arc(Vector2.ZERO, 45.0, 0, 2 * PI, 40, Color(1.0, 0.85, 0.0, 0.9), 2.5)
@@ -115,7 +129,7 @@ func generate_symbols(amount: int):
 		symbol_container.add_child(label)
 
 func check_symbol(drawn_symbol: String) -> bool:
-	if is_invulnerable or current_symbols.is_empty():# boss khong bi tan cong khi con quai nho
+	if not is_awake or is_invulnerable or current_symbols.is_empty():# boss khong bi tan cong khi con quai nho or chua thuc
 		return false
 		
 	var symbol_index = current_symbols.find(drawn_symbol)
