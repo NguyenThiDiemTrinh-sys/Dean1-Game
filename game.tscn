@@ -10,6 +10,7 @@
 [ext_resource type="Texture2D" uid="uid://4dsp826gfaa7" path="res://decorations/window.png" id="8_j5wjh"]
 [ext_resource type="FontFile" uid="uid://bdix12ldp8il6" path="res://fonts/PottaOne-Regular.ttf" id="9_potta"]
 [ext_resource type="PackedScene" uid="uid://dqmd4ho8yb336" path="res://tutorial.tscn" id="10_hve3p"]
+[ext_resource type="PackedScene" uid="uid://gwqh5cwpfs2h" path="res://pause_menu.tscn" id="11_mfdv2"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ya3t2"]
 bg_color = Color(0.1, 0.1, 0.1, 0.7)
@@ -262,6 +263,18 @@ theme_override_styles/background = SubResource("StyleBoxFlat_ya3t2")
 theme_override_styles/fill = SubResource("StyleBoxFlat_xbp1l")
 show_percentage = false
 
+[node name="PauseButton" type="Button" parent="UI" unique_id=402491813]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -38.0
+offset_right = -22.0
+offset_bottom = 47.0
+grow_horizontal = 0
+theme_override_fonts/font = ExtResource("9_potta")
+theme_override_font_sizes/font_size = 26
+text = "||"
+
 [node name="DungeonMap" type="TileMapLayer" parent="." unique_id=695210534]
 unique_name_in_owner = true
 z_index = -2
@@ -469,9 +482,13 @@ position = Vector2(509, -956)
 [node name="BossSpawnPoint" type="Marker2D" parent="." unique_id=1753567155]
 position = Vector2(514, -7042)
 
+[node name="PauseMenu" parent="." unique_id=182357874 instance=ExtResource("11_mfdv2")]
+visible = false
+
 [connection signal="timeout" from="SpawnTimer" to="." method="_on_spawn_timer_timeout"]
 [connection signal="pressed" from="GameOver/RetryButton" to="." method="_on_retry_button_pressed"]
 [connection signal="pressed" from="GameOver/MainMenuButton" to="." method="_on_main_menu_button_pressed"]
+[connection signal="pressed" from="UI/PauseButton" to="." method="_on_pause_button_pressed"]
 [connection signal="timeout" from="BossTimer" to="." method="_on_boss_timer_timeout"]
 [connection signal="pressed" from="Victory/RetryButton" to="." method="_on_retry_button_pressed"]
 [connection signal="pressed" from="Victory/MainMenu" to="." method="_on_main_menu_pressed"]

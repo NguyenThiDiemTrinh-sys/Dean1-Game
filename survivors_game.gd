@@ -270,3 +270,11 @@ func _on_main_menu_pressed() -> void:
 func _on_main_menu_button_pressed() -> void:
 	get_tree().paused = false
 	get_tree().change_scene_to_file("res://main_menu.tscn")
+
+func clear_drawing():
+	is_drawing = false
+	stroke_points.clear()
+	draw_line.clear_points()
+
+func _on_pause_button_pressed() -> void:
+	$PauseMenu.open_pause()
