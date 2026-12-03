@@ -4,12 +4,39 @@
 [ext_resource type="Script" uid="uid://c4icpwhofs4w7" path="res://survivors_game.gd" id="1_feb5d"]
 [ext_resource type="Texture2D" uid="uid://bsiy2ximb6c0r" path="res://tilesets/dungeon_tileset.png" id="3_feb5d"]
 [ext_resource type="Texture2D" uid="uid://dj4qr8xcrijbv" path="res://tilesets/dungeon_tileset2.png" id="4_fc0e3"]
+[ext_resource type="Texture2D" uid="uid://1lnvx7iinqlk" path="res://ui/buttons/button_normal.png" id="4_mfdv2"]
 [ext_resource type="Texture2D" uid="uid://cgd0xj7hohy3y" path="res://decorations/the_seal.png" id="5_7jktm"]
 [ext_resource type="Texture2D" uid="uid://dq6ld12c0fu6v" path="res://tilesets/dungeon_tileset3.png" id="5_ryrav"]
 [ext_resource type="Texture2D" uid="uid://bmo5851uy0hth" path="res://decorations/banner_red.png" id="7_eow3j"]
 [ext_resource type="Texture2D" uid="uid://4dsp826gfaa7" path="res://decorations/window.png" id="8_j5wjh"]
 [ext_resource type="FontFile" uid="uid://bdix12ldp8il6" path="res://fonts/PottaOne-Regular.ttf" id="9_potta"]
 [ext_resource type="PackedScene" uid="uid://dwa86aqtxfla" path="res://tutorial.tscn" id="10_hve3p"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_4blpb"]
+texture = ExtResource("4_mfdv2")
+texture_margin_left = 16.0
+texture_margin_top = 16.0
+texture_margin_right = 16.0
+texture_margin_bottom = 16.0
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_fu7sn"]
+load_path = "res://.godot/imported/button_normal.png-088ff5984dcacc41e5fd9828dd0c2203.ctex"
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_jix8l"]
+texture = SubResource("CompressedTexture2D_fu7sn")
+texture_margin_left = 16.0
+texture_margin_top = 16.0
+texture_margin_right = 16.0
+texture_margin_bottom = 16.0
+modulate_color = Color(0.48235294, 0.1254902, 0.18431373, 1)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_glbon"]
+texture = ExtResource("4_mfdv2")
+texture_margin_left = 16.0
+texture_margin_top = 16.0
+texture_margin_right = 16.0
+texture_margin_bottom = 16.0
+modulate_color = Color(0.54901963, 0.20784314, 0.21568628, 1)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ya3t2"]
 bg_color = Color(0.1, 0.1, 0.1, 0.7)
@@ -204,13 +231,17 @@ anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
 offset_left = -100.0
-offset_top = 63.0
-offset_right = 100.0
-offset_bottom = 123.0
+offset_top = 55.0
+offset_right = 110.0
+offset_bottom = 131.0
 grow_horizontal = 2
 grow_vertical = 2
+theme_override_colors/font_color = Color(0.54901963, 0.20784314, 0.21568628, 1)
 theme_override_fonts/font = ExtResource("9_potta")
 theme_override_font_sizes/font_size = 30
+theme_override_styles/normal = SubResource("StyleBoxTexture_4blpb")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_jix8l")
+theme_override_styles/hover = SubResource("StyleBoxTexture_glbon")
 text = "Retry"
 
 [node name="MainMenuButton" type="Button" parent="GameOver" unique_id=678562093]
@@ -221,13 +252,17 @@ anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
 offset_left = -100.0
-offset_top = 140.0
-offset_right = 100.0
-offset_bottom = 200.0
+offset_top = 132.0
+offset_right = 110.0
+offset_bottom = 208.0
 grow_horizontal = 2
 grow_vertical = 2
+theme_override_colors/font_color = Color(0.54901963, 0.20784314, 0.21568628, 1)
 theme_override_fonts/font = ExtResource("9_potta")
 theme_override_font_sizes/font_size = 30
+theme_override_styles/normal = SubResource("StyleBoxTexture_4blpb")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_jix8l")
+theme_override_styles/hover = SubResource("StyleBoxTexture_glbon")
 text = "Main Menu
 "
 
