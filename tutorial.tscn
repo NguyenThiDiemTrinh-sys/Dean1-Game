@@ -3,8 +3,12 @@
 [ext_resource type="Script" uid="uid://ipix7tt1bpr" path="res://tutorial.gd" id="1_yb1ct"]
 [ext_resource type="Texture2D" uid="uid://1lnvx7iinqlk" path="res://ui/buttons/button_normal.png" id="2_5mrt3"]
 [ext_resource type="FontFile" uid="uid://bdix12ldp8il6" path="res://fonts/PottaOne-Regular.ttf" id="2_ehuit"]
+[ext_resource type="VideoStream" uid="uid://c2qri2xtubaql" path="res://tutorial/abc-_1_.ogv" id="3_7vrqn"]
+[ext_resource type="VideoStream" uid="uid://b4h384agens7u" path="res://tutorial/abc.ogv" id="3_hu44a"]
 [ext_resource type="Texture2D" uid="uid://wotibqr8nrov" path="res://ui/arrows/arrow_normal1.png" id="3_rwowx"]
 [ext_resource type="Texture2D" uid="uid://gg7drmr7g58e" path="res://ui/buttons/button_normal2.png" id="4_5mrt3"]
+[ext_resource type="VideoStream" uid="uid://dt4os136tleqx" path="res://tutorial/abc-_2_.ogv" id="4_bhfnd"]
+[ext_resource type="VideoStream" uid="uid://8jbrh5je5hu0" path="res://tutorial/abc-_3_.ogv" id="5_tvjhf"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_g28q7"]
 texture = ExtResource("2_5mrt3")
@@ -42,6 +46,7 @@ modulate_color = Color(0.86033434, 0.62952715, 0.48577297, 1)
 process_mode = 2
 layer = 10
 script = ExtResource("1_yb1ct")
+page_videos = Array[VideoStream]([ExtResource("3_hu44a"), ExtResource("3_7vrqn"), ExtResource("4_bhfnd"), ExtResource("5_tvjhf")])
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=1411692401]
 anchors_preset = 15
@@ -73,12 +78,14 @@ anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
 offset_left = -250.0
-offset_top = -140.0
+offset_top = -178.0
 offset_right = 250.0
-offset_bottom = 140.0
+offset_bottom = 125.0
 grow_horizontal = 2
 grow_vertical = 2
 theme = SubResource("Theme_ya3t2")
+stream = ExtResource("3_hu44a")
+autoplay = true
 expand = true
 
 [node name="PrevButton" type="Button" parent="Panel" unique_id=214917255]
