@@ -16,7 +16,6 @@ func _ready() -> void:
 	
 	music_slider.value_changed.connect(_on_music_changed)
 	sfx_slider.value_changed.connect(_on_sfx_changed)
-	fullscreen_check.toggled.connect(_on_fullscreen_toggled)
 	back_button.pressed.connect(_on_back_pressed)
 
 func sync_ui() -> void:
@@ -32,8 +31,6 @@ func sync_ui() -> void:
 		else:
 			sfx_slider.value = clamp(db_to_linear(AudioServer.get_bus_volume_db(sfx_bus_index)), 0.0, 1.0)
 			
-	var mode = DisplayServer.window_get_mode()
-	fullscreen_check.button_pressed = (mode == DisplayServer.WINDOW_MODE_FULLSCREEN or mode == DisplayServer.WINDOW_MODE_EXCLUSIVE_FULLSCREEN)
 
 func _on_music_changed(value: float) -> void:
 	if music_bus_index == -1: return

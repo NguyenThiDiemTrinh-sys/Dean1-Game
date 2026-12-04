@@ -6,11 +6,15 @@
 [ext_resource type="Texture2D" uid="uid://dj4qr8xcrijbv" path="res://tilesets/dungeon_tileset2.png" id="4_fc0e3"]
 [ext_resource type="Texture2D" uid="uid://1lnvx7iinqlk" path="res://ui/buttons/button_normal.png" id="4_mfdv2"]
 [ext_resource type="Texture2D" uid="uid://cgd0xj7hohy3y" path="res://decorations/the_seal.png" id="5_7jktm"]
+[ext_resource type="Texture2D" uid="uid://cpn8c8v31sjbu" path="res://ui/buttons/button_normal3.png" id="5_7sc4i"]
+[ext_resource type="Texture2D" uid="uid://gg7drmr7g58e" path="res://ui/buttons/button_normal2.png" id="5_lc2xo"]
 [ext_resource type="Texture2D" uid="uid://dq6ld12c0fu6v" path="res://tilesets/dungeon_tileset3.png" id="5_ryrav"]
+[ext_resource type="Texture2D" uid="uid://ccjjh3ial7mvl" path="res://ui/buttons/button_normal4.png" id="6_80cx4"]
+[ext_resource type="Texture2D" uid="uid://brj5jse807xl8" path="res://ui/heart.png" id="6_215e1"]
 [ext_resource type="Texture2D" uid="uid://bmo5851uy0hth" path="res://decorations/banner_red.png" id="7_eow3j"]
 [ext_resource type="Texture2D" uid="uid://4dsp826gfaa7" path="res://decorations/window.png" id="8_j5wjh"]
 [ext_resource type="FontFile" uid="uid://bdix12ldp8il6" path="res://fonts/PottaOne-Regular.ttf" id="9_potta"]
-[ext_resource type="PackedScene" uid="uid://dqmd4ho8yb336" path="res://tutorial.tscn" id="10_hve3p"]
+[ext_resource type="PackedScene" uid="uid://dwa86aqtxfla" path="res://tutorial.tscn" id="10_hve3p"]
 [ext_resource type="PackedScene" uid="uid://gwqh5cwpfs2h" path="res://pause_menu.tscn" id="11_mfdv2"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_4blpb"]
@@ -39,19 +43,42 @@ texture_margin_right = 16.0
 texture_margin_bottom = 16.0
 modulate_color = Color(0.54901963, 0.20784314, 0.21568628, 1)
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ya3t2"]
-bg_color = Color(0.1, 0.1, 0.1, 0.7)
-corner_radius_top_left = 6
-corner_radius_top_right = 6
-corner_radius_bottom_right = 6
-corner_radius_bottom_left = 6
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_80cx4"]
+texture = ExtResource("5_7sc4i")
+texture_margin_left = 16.0
+texture_margin_top = 16.0
+texture_margin_right = 16.0
+texture_margin_bottom = 16.0
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xbp1l"]
-bg_color = Color(0.9, 0.4, 0.1, 1)
-corner_radius_top_left = 6
-corner_radius_top_right = 6
-corner_radius_bottom_right = 6
-corner_radius_bottom_left = 6
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_e8heu"]
+texture = ExtResource("6_80cx4")
+texture_margin_left = 16.0
+texture_margin_top = 16.0
+texture_margin_right = 16.0
+texture_margin_bottom = 16.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_7sc4i"]
+texture = ExtResource("5_lc2xo")
+texture_margin_left = 16.0
+texture_margin_top = 16.0
+texture_margin_right = 16.0
+texture_margin_bottom = 16.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_rwowx"]
+texture = ExtResource("5_lc2xo")
+texture_margin_left = 16.0
+texture_margin_top = 16.0
+texture_margin_right = 16.0
+texture_margin_bottom = 16.0
+modulate_color = Color(0.54901963, 0.20784314, 0.21568628, 1)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_hu44a"]
+texture = ExtResource("5_lc2xo")
+texture_margin_left = 16.0
+texture_margin_top = 16.0
+texture_margin_right = 16.0
+texture_margin_bottom = 16.0
+modulate_color = Color(0.86033434, 0.62952715, 0.48577297, 1)
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_fc0e3"]
 texture = ExtResource("3_feb5d")
@@ -162,19 +189,31 @@ gradient = SubResource("Gradient_hve3p")
 fill = 1
 fill_from = Vector2(0.5, 0.5)
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fu7sn"]
-bg_color = Color(0.8, 0.55, 0.2, 0.85)
-corner_radius_top_left = 8
-corner_radius_top_right = 8
-corner_radius_bottom_right = 8
-corner_radius_bottom_left = 8
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_iotsf"]
+texture = ExtResource("4_mfdv2")
+texture_margin_left = 16.0
+texture_margin_top = 16.0
+texture_margin_right = 16.0
+texture_margin_bottom = 16.0
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_j0vtg"]
-bg_color = Color(0.8, 0.55, 0.2, 0.85)
-corner_radius_top_left = 8
-corner_radius_top_right = 8
-corner_radius_bottom_right = 8
-corner_radius_bottom_left = 8
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_iotsf"]
+load_path = "res://.godot/imported/button_normal.png-088ff5984dcacc41e5fd9828dd0c2203.ctex"
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_lc2xo"]
+texture = SubResource("CompressedTexture2D_iotsf")
+texture_margin_left = 16.0
+texture_margin_top = 16.0
+texture_margin_right = 16.0
+texture_margin_bottom = 16.0
+modulate_color = Color(0.48235294, 0.1254902, 0.18431373, 1)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_215e1"]
+texture = ExtResource("4_mfdv2")
+texture_margin_left = 16.0
+texture_margin_top = 16.0
+texture_margin_right = 16.0
+texture_margin_bottom = 16.0
+modulate_color = Color(0.54901963, 0.20784314, 0.21568628, 1)
 
 [node name="Game" type="Node2D" unique_id=571230464]
 y_sort_enabled = true
@@ -215,9 +254,9 @@ anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
 offset_left = -226.0
-offset_top = -51.5
+offset_top = -162.0
 offset_right = 226.0
-offset_bottom = 51.5
+offset_bottom = -59.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_fonts/font = ExtResource("9_potta")
@@ -232,9 +271,9 @@ anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
 offset_left = -100.0
-offset_top = 55.0
+offset_top = -2.0
 offset_right = 110.0
-offset_bottom = 131.0
+offset_bottom = 74.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_colors/font_color = Color(0.54901963, 0.20784314, 0.21568628, 1)
@@ -253,9 +292,9 @@ anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
 offset_left = -100.0
-offset_top = 132.0
+offset_top = 90.0
 offset_right = 110.0
-offset_bottom = 208.0
+offset_bottom = 166.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_colors/font_color = Color(0.54901963, 0.20784314, 0.21568628, 1)
@@ -269,15 +308,6 @@ text = "Main Menu
 
 [node name="UI" type="CanvasLayer" parent="." unique_id=1714785895]
 
-[node name="HealthLabel" type="Label" parent="UI" unique_id=1233880716]
-offset_left = 8.0
-offset_top = 8.0
-offset_right = 173.0
-offset_bottom = 63.0
-theme_override_colors/font_color = Color(0.7933528, 0.19175658, 0.2184419, 1)
-theme_override_font_sizes/font_size = 40
-text = "❤❤❤"
-
 [node name="DrawLine" type="Line2D" parent="UI" unique_id=1915784757]
 width = 8.0
 default_color = Color(0.9786716, 0.43350977, 0.6687976, 1)
@@ -290,25 +320,47 @@ anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
 offset_left = -333.0
-offset_top = 24.0
+offset_top = 21.0
 offset_right = 334.0
-offset_bottom = 51.0
+offset_bottom = 57.0
 grow_horizontal = 2
-theme_override_styles/background = SubResource("StyleBoxFlat_ya3t2")
-theme_override_styles/fill = SubResource("StyleBoxFlat_xbp1l")
+theme_override_styles/background = SubResource("StyleBoxTexture_80cx4")
+theme_override_styles/fill = SubResource("StyleBoxTexture_e8heu")
 show_percentage = false
 
 [node name="PauseButton" type="Button" parent="UI" unique_id=402491813]
 anchors_preset = 1
 anchor_left = 1.0
 anchor_right = 1.0
-offset_left = -38.0
-offset_right = -22.0
-offset_bottom = 47.0
+offset_left = -66.0
+offset_top = 10.0
+offset_right = -4.0
+offset_bottom = 81.0
 grow_horizontal = 0
 theme_override_fonts/font = ExtResource("9_potta")
 theme_override_font_sizes/font_size = 26
-text = "||"
+theme_override_styles/normal = SubResource("StyleBoxTexture_7sc4i")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_rwowx")
+theme_override_styles/hover = SubResource("StyleBoxTexture_hu44a")
+text = "II"
+
+[node name="HealthIcons" type="HBoxContainer" parent="UI" unique_id=1128205055]
+offset_left = 14.0
+offset_top = 7.0
+offset_right = 214.0
+offset_bottom = 71.0
+
+[node name="TextureRect3" type="TextureRect" parent="UI/HealthIcons" unique_id=1822999232]
+layout_mode = 2
+texture = ExtResource("6_215e1")
+
+[node name="TextureRect2" type="TextureRect" parent="UI/HealthIcons" unique_id=1376529880]
+layout_mode = 2
+texture = ExtResource("6_215e1")
+
+[node name="TextureRect" type="TextureRect" parent="UI/HealthIcons" unique_id=1350965564]
+layout_mode = 2
+texture = ExtResource("6_215e1")
 
 [node name="DungeonMap" type="TileMapLayer" parent="." unique_id=695210534]
 unique_name_in_owner = true
@@ -469,10 +521,10 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -164.0
-offset_top = -112.0
-offset_right = 168.0
-offset_bottom = -4.0
+offset_left = -209.0
+offset_top = -160.0
+offset_right = 213.0
+offset_bottom = -43.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_colors/font_color = Color(0.92941177, 0.6392157, 0.14901961, 1)
@@ -488,15 +540,18 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -42.5
-offset_top = 13.0
-offset_right = 42.5
-offset_bottom = 63.0
+offset_left = -100.0
+offset_top = -5.0
+offset_right = 120.0
+offset_bottom = 71.0
 grow_horizontal = 2
 grow_vertical = 2
+theme_override_colors/font_color = Color(0.54901963, 0.20784314, 0.21568628, 1)
 theme_override_fonts/font = ExtResource("9_potta")
 theme_override_font_sizes/font_size = 30
-theme_override_styles/normal = SubResource("StyleBoxFlat_fu7sn")
+theme_override_styles/normal = SubResource("StyleBoxTexture_iotsf")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_lc2xo")
+theme_override_styles/hover = SubResource("StyleBoxTexture_215e1")
 text = "Retry"
 
 [node name="MainMenu" type="Button" parent="Victory" unique_id=1584630681]
@@ -507,14 +562,17 @@ anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
 offset_left = -100.0
-offset_top = 85.0
-offset_right = 100.0
-offset_bottom = 145.0
+offset_top = 77.0
+offset_right = 120.0
+offset_bottom = 153.0
 grow_horizontal = 2
 grow_vertical = 2
+theme_override_colors/font_color = Color(0.54901963, 0.20784314, 0.21568628, 1)
 theme_override_fonts/font = ExtResource("9_potta")
 theme_override_font_sizes/font_size = 30
-theme_override_styles/normal = SubResource("StyleBoxFlat_j0vtg")
+theme_override_styles/normal = SubResource("StyleBoxTexture_iotsf")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_lc2xo")
+theme_override_styles/hover = SubResource("StyleBoxTexture_215e1")
 text = "Main Menu"
 
 [node name="Tutorial" parent="." unique_id=1062111970 instance=ExtResource("10_hve3p")]

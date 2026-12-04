@@ -9,7 +9,7 @@ var item_heart_scene = preload("res://item/item_heart.tscn")
 var item_shield_scene = preload("res://item/item_shield.tscn")
 var item_book_scene = preload("res://item/item_book.tscn")
 
-@onready var health_label = $UI/HealthLabel
+@onready var health_icons = $UI/HealthIcons
 @onready var game_over_screen = $GameOver
 @onready var victory_screen = $Victory
 @onready var spawn_timer = $SpawnTimer
@@ -34,16 +34,15 @@ func _ready():
 	boss_progress_bar.max_value = boss_timer.wait_time
 	boss_progress_bar.step = 0.01
 	boss_progress_bar.value = 0.0
+	_on_player_health_changed(player.health)
 	
 func _process(delta):
 	if not is_boss_fight and not boss_timer.is_stopped():
 		boss_progress_bar.value = boss_timer.wait_time - boss_timer.time_left
 	
 func _on_player_health_changed(new_health):
-	var hearts_text = ""
-	for i in range(new_health):
-		hearts_text += "❤" 
-	health_label.text = hearts_text
+	for i in range(health_icons.get_child_count()):
+		health_icons.get_child(i).visible = i < new_health
 	
 func _on_player_died():
 	AudioManager.play_dead()

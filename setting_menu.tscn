@@ -2,24 +2,50 @@
 
 [ext_resource type="FontFile" uid="uid://bdix12ldp8il6" path="res://fonts/PottaOne-Regular.ttf" id="1_3iptn"]
 [ext_resource type="Script" uid="uid://nhmorncejd5t" path="res://setting_menu.gd" id="1_ge1dr"]
+[ext_resource type="Texture2D" uid="uid://1lnvx7iinqlk" path="res://ui/buttons/button_normal.png" id="2_ppsuk"]
+[ext_resource type="Texture2D" uid="uid://gg7drmr7g58e" path="res://ui/buttons/button_normal2.png" id="4_ivvvm"]
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ivvvm"]
-bg_color = Color(0.9882353, 0.69803923, 0.41568628, 1)
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_215e1"]
+texture = ExtResource("2_ppsuk")
+texture_margin_left = 16.0
+texture_margin_top = 16.0
+texture_margin_right = 16.0
+texture_margin_bottom = 16.0
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_tujfv"]
-bg_color = Color(0.92941177, 0.41960785, 0.14901961, 1)
+bg_color = Color(0.54901963, 0.20784314, 0.21568628, 1)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_50m6f"]
-bg_color = Color(0.92941177, 0.41960785, 0.14901961, 1)
+bg_color = Color(0.54901963, 0.20784314, 0.21568628, 1)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_218gl"]
-bg_color = Color(0.92941177, 0.41960785, 0.14901961, 1)
+bg_color = Color(0.54901963, 0.20784314, 0.21568628, 1)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5oq3p"]
-bg_color = Color(0.92941177, 0.41960785, 0.14901961, 1)
+bg_color = Color(0.54901963, 0.20784314, 0.21568628, 1)
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ryvij"]
-bg_color = Color(0.92941177, 0.41960785, 0.14901961, 1)
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_g28q7"]
+texture = ExtResource("4_ivvvm")
+texture_margin_left = 16.0
+texture_margin_top = 16.0
+texture_margin_right = 16.0
+texture_margin_bottom = 16.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_rwowx"]
+texture = ExtResource("4_ivvvm")
+texture_margin_left = 16.0
+texture_margin_top = 16.0
+texture_margin_right = 16.0
+texture_margin_bottom = 16.0
+modulate_color = Color(0.54901963, 0.20784314, 0.21568628, 1)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_hu44a"]
+texture = ExtResource("4_ivvvm")
+texture_margin_left = 16.0
+texture_margin_top = 16.0
+texture_margin_right = 16.0
+texture_margin_bottom = 16.0
+modulate_color = Color(0.86033434, 0.62952715, 0.48577297, 1)
 
 [node name="SettingMenu" type="CanvasLayer" unique_id=29708122]
 process_mode = 3
@@ -32,7 +58,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(0.9137255, 0.4627451, 0, 1)
+color = Color(0.54901963, 0.20784314, 0.21568628, 1)
 
 [node name="Panel" type="Panel" parent="." unique_id=685584701]
 anchors_preset = 8
@@ -40,30 +66,31 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -280.0
+offset_left = -304.0
 offset_top = -200.0
-offset_right = 280.0
+offset_right = 304.0
 offset_bottom = 200.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_ivvvm")
+theme_override_styles/panel = SubResource("StyleBoxTexture_215e1")
 
 [node name="VBoxContainer" type="VBoxContainer" parent="Panel" unique_id=2060652385]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = 31.0
-offset_top = 43.0
-offset_right = -27.0
-offset_bottom = -51.0
+offset_left = 41.0
+offset_top = 51.0
+offset_right = -37.0
+offset_bottom = -45.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_constants/separation = 24
+theme_override_constants/separation = 30
 
 [node name="Label" type="Label" parent="Panel/VBoxContainer" unique_id=1241442779]
 layout_mode = 2
 size_flags_horizontal = 4
+theme_override_colors/font_color = Color(0.54901963, 0.20784314, 0.21568628, 1)
 theme_override_fonts/font = ExtResource("1_3iptn")
 theme_override_font_sizes/font_size = 44
 text = "SETTING"
@@ -75,6 +102,7 @@ theme_override_constants/separation = 15
 [node name="Label" type="Label" parent="Panel/VBoxContainer/HBoxContainer" unique_id=24727131]
 custom_minimum_size = Vector2(150, 0)
 layout_mode = 2
+theme_override_colors/font_color = Color(0.54901963, 0.20784314, 0.21568628, 1)
 theme_override_fonts/font = ExtResource("1_3iptn")
 theme_override_font_sizes/font_size = 24
 text = "Music"
@@ -96,6 +124,7 @@ theme_override_constants/separation = 15
 [node name="Label" type="Label" parent="Panel/VBoxContainer/HBoxContainer2" unique_id=53177497]
 custom_minimum_size = Vector2(150, 0)
 layout_mode = 2
+theme_override_colors/font_color = Color(0.54901963, 0.20784314, 0.21568628, 1)
 theme_override_fonts/font = ExtResource("1_3iptn")
 theme_override_font_sizes/font_size = 24
 text = "SFX"
@@ -110,35 +139,13 @@ max_value = 1.0
 step = 0.01
 value = 1.0
 
-[node name="HBoxContainer3" type="HBoxContainer" parent="Panel/VBoxContainer" unique_id=1583162006]
-layout_mode = 2
-theme_override_constants/separation = 15
-
-[node name="Label" type="Label" parent="Panel/VBoxContainer/HBoxContainer3" unique_id=616663482]
-custom_minimum_size = Vector2(150, 0)
-layout_mode = 2
-theme_override_fonts/font = ExtResource("1_3iptn")
-theme_override_font_sizes/font_size = 24
-text = "Fullscreen"
-
-[node name="Control" type="Control" parent="Panel/VBoxContainer/HBoxContainer3" unique_id=569483960]
-custom_minimum_size = Vector2(50, 50)
-layout_mode = 2
-size_flags_horizontal = 4
-
-[node name="FullscreenCheck" type="CheckBox" parent="Panel/VBoxContainer/HBoxContainer3/Control" unique_id=572299941]
-layout_mode = 0
-offset_left = -9.0
-offset_top = -22.5
-offset_right = 15.0
-offset_bottom = 27.5
-scale = Vector2(1.8, 1.8)
-
 [node name="BackButton" type="Button" parent="Panel/VBoxContainer" unique_id=972690439]
 custom_minimum_size = Vector2(180, 50)
 layout_mode = 2
 size_flags_horizontal = 4
 theme_override_fonts/font = ExtResource("1_3iptn")
 theme_override_font_sizes/font_size = 24
-theme_override_styles/normal = SubResource("StyleBoxFlat_ryvij")
+theme_override_styles/normal = SubResource("StyleBoxTexture_g28q7")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_rwowx")
+theme_override_styles/hover = SubResource("StyleBoxTexture_hu44a")
 text = "Back"
