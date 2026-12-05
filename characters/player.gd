@@ -11,6 +11,11 @@ const SPELL_SOUNDS = [
 	preload("res://audio/sfx/spells/spell.1.wav"),
 	preload("res://audio/sfx/spells/spell.2.wav")
 ]
+const ATTACK_ANIMATIONS: Array[StringName] = [
+	&"attack_1_down",
+	&"attack_2_down",
+	&"attack_3_down",
+]
 const FOOTSTEP_SOUNDS = [
 	preload("res://audio/sfx/footsteps/step.1.wav"),
 	preload("res://audio/sfx/footsteps/step.2.wav"),
@@ -29,7 +34,8 @@ var health = 3
 var is_hurt = false
 var is_transitioning = false
 var is_attacking = false # Khóa di chuyển khi đang vẽ/đánh
-var combo_step = 0
+var last_attack_animation: StringName
+var attack_animation_queued := false
 
 var max_health = 3 #này phụ cho item hồi máu thoi 
 var is_shielded = false #kiểm tra khiên
@@ -44,6 +50,7 @@ var knockback_velocity = Vector2.ZERO # Vận tốc bị đẩy lùi khi trúng 
 #2 hàm bổ sung cho thanh thời gian của khiên
 func _ready():
 	animated_sprite.frame_changed.connect(_on_frame_changed)
+	animated_sprite.animation_finished.connect(_on_attack_animation_finished)
 	$ShieldBar.max_value = shield_duration
 	$ShieldBar.step = 0.01
 	$ShieldBar.hide()
@@ -155,6 +162,8 @@ func take_damage():
 		return
 	if is_hurt: 
 		return
+	is_attacking = false
+	attack_animation_queued = false
 	health -= 1 
 	health_changed.emit(health) 
 	if health <= 0:
@@ -193,35 +202,31 @@ func attack(symbol: String):
 		if is_enemy_on_screen(enemy): # kiểm tra quái có trên màn hình không
 			enemy.check_symbol(symbol)
 		
-	# Xử lý combo 
-	if is_attacking and combo_step == 1:
-		combo_step = 2
-	elif is_attacking and combo_step == 2:
-		combo_step = 3
-	# Nếu trước đó đang đứng im, bắt đầu chuỗi đánh
-	elif not is_attacking:
-		is_attacking = true
-		combo_step = 1
-		play_combo_animations()
-		
-# Hàm phụ để chạy chuỗi animation
-func play_combo_animations():
-	$AnimatedSprite2D.play("attack_1_down")
-	await $AnimatedSprite2D.animation_finished
-	
-	# Nếu trong lúc chờ hit 1 chạy, người chơi đã vẽ xong hình 2 (combo_step tăng lên 2)
-	if combo_step >= 2:
-		$AnimatedSprite2D.play("attack_2_down")
-		await $AnimatedSprite2D.animation_finished
-		
-		# Tương tự cho hit 3
-		if combo_step >= 3:
-			$AnimatedSprite2D.play("attack_3_down")
-			await $AnimatedSprite2D.animation_finished
-			
-	# Đánh xong toàn bộ, reset trạng thái
-	is_attacking = false
-	combo_step = 0
+	if is_hurt or is_transitioning:
+		return
+	if is_attacking:
+		attack_animation_queued = true
+		return
+
+	play_random_attack_animation()
+
+func play_random_attack_animation() -> void:
+	var available_animations := ATTACK_ANIMATIONS.duplicate()
+	available_animations.erase(last_attack_animation)
+	last_attack_animation = available_animations.pick_random()
+
+	is_attacking = true
+	animated_sprite.play(last_attack_animation)
+
+func _on_attack_animation_finished() -> void:
+	if not is_attacking:
+		return
+
+	if attack_animation_queued:
+		attack_animation_queued = false
+		play_random_attack_animation()
+	else:
+		is_attacking = false
 			
 # Hàm phụ để giúp Godot biết cách sắp xếp quái theo khoảng cách gần -> xa
 func sort_by_distance(a, b):
