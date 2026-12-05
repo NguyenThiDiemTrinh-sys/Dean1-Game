@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://bytprg8w42155"]
 
 [ext_resource type="Script" uid="uid://cwnmihj5mgtpx" path="res://characters/boss.gd" id="1_dxum7"]
+[ext_resource type="Texture2D" uid="uid://c7l0eyktwyivk" path="res://characters/ground_shadow_final.png" id="2_8on28"]
 [ext_resource type="PackedScene" uid="uid://ogik4s70pgwl" path="res://characters/slime/slime.tscn" id="2_lwamq"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_ya3t2"]
@@ -12,6 +13,12 @@ radius = 60.20531
 [node name="Boss" type="CharacterBody2D" unique_id=1505903905 groups=["boss", "enemies"]]
 scale = Vector2(5, 5)
 script = ExtResource("1_dxum7")
+
+[node name="Shadow" type="Sprite2D" parent="." unique_id=1234476865]
+modulate = Color(0.5686275, 0.6666667, 0.6509804, 1)
+position = Vector2(0, -82.200005)
+scale = Vector2(1.1421875, 0.99999994)
+texture = ExtResource("2_8on28")
 
 [node name="Slime" parent="." unique_id=2008890567 instance=ExtResource("2_lwamq")]
 unique_name_in_owner = true

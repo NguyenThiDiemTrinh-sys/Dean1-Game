@@ -4,6 +4,7 @@ signal book_picked_up # Báo tin khi quyển sách này được nhặt
 
 # Hàm biến sách thành Sách Triệu Hồi thu hút người chơi
 func make_attract_mode():
+	$BookSprite.stop_floating()
 	# 1. Phóng to quyển sách lên 1.5 lần cho nổi bật
 	scale = Vector2(1.5, 1.5)
 	
@@ -21,6 +22,7 @@ func make_attract_mode():
 	hint_label.add_theme_color_override("font_color", Color.FIREBRICK)
 	hint_label.position = Vector2(-85, -55)
 	add_child(hint_label)
+
 
 func _on_body_entered(body: Node2D) -> void:
 	if body.has_method("use_magic_book"):

@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://culh1qxpsijnl"]
 
 [ext_resource type="Script" uid="uid://dcv8qo7mv52bv" path="res://characters/bomber_mob.gd" id="1_gx1lp"]
+[ext_resource type="Texture2D" uid="uid://c7l0eyktwyivk" path="res://characters/ground_shadow_final.png" id="2_8ak8i"]
 [ext_resource type="Texture2D" uid="uid://docm6ug3hygf" path="res://characters/PurpleBomber/PurpleBomber.png" id="3_8ak8i"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_ya3t2"]
@@ -13,6 +14,12 @@ radius = 268.6675
 position = Vector2(1, 1)
 scale = Vector2(1.5, 1.5)
 script = ExtResource("1_gx1lp")
+
+[node name="Shadow" type="Sprite2D" parent="." unique_id=90470467]
+modulate = Color(0.5686275, 0.6666667, 0.6509804, 1)
+position = Vector2(0, -74.666664)
+scale = Vector2(1.5104167, 1.25)
+texture = ExtResource("2_8ak8i")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1302507979]
 position = Vector2(0, -26)

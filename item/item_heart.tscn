@@ -1,14 +1,24 @@
 [gd_scene format=3 uid="uid://bp523wndqjj47"]
 
 [ext_resource type="Script" uid="uid://bfphscnuvm265" path="res://item/item_heart.gd" id="1_wy0tp"]
+[ext_resource type="Texture2D" uid="uid://brj5jse807xl8" path="res://ui/heart.png" id="2_cet3m"]
+[ext_resource type="Texture2D" uid="uid://c7l0eyktwyivk" path="res://characters/ground_shadow_final.png" id="2_db4ko"]
+[ext_resource type="Script" uid="uid://bin1yblj1uu7f" path="res://item/item_float.gd" id="3_tinlv"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_ya3t2"]
-radius = 20.22375
+radius = 23.021729
 
 [node name="itemHeart" type="Area2D" unique_id=2118113506]
 script = ExtResource("1_wy0tp")
 
+[node name="Shadow" type="Sprite2D" parent="." unique_id=328238292]
+modulate = Color(0.5686275, 0.6666667, 0.6509804, 1)
+position = Vector2(0, -70)
+scale = Vector2(0.6015625, 0.9609375)
+texture = ExtResource("2_db4ko")
+
 [node name="Label" type="Label" parent="." unique_id=1048522249]
+visible = false
 offset_left = -28.0
 offset_top = -29.0
 offset_right = 27.0
@@ -16,6 +26,10 @@ offset_bottom = 26.0
 theme_override_colors/font_color = Color(0.9165628, 0, 0.12744784, 1)
 theme_override_font_sizes/font_size = 40
 text = "❤"
+
+[node name="HeartSprite" type="Sprite2D" parent="." unique_id=1048601422]
+texture = ExtResource("2_cet3m")
+script = ExtResource("3_tinlv")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1629555408]
 shape = SubResource("CircleShape2D_ya3t2")

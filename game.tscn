@@ -374,6 +374,7 @@ tile_map_data = PackedByteArray("AAD/////AAADAAIAAAD//wAAAAADAAMAAAAAAP//AAADAAI
 tile_set = SubResource("TileSet_trr1b")
 
 [node name="Decorations" type="Node2D" parent="." unique_id=1009090786]
+z_index = -1
 
 [node name="TheSeal" type="Sprite2D" parent="Decorations" unique_id=885640702]
 modulate = Color(1, 1, 1, 0.8039216)

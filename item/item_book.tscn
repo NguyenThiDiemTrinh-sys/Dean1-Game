@@ -1,24 +1,32 @@
 [gd_scene format=3 uid="uid://cgjcsvgipggru"]
 
-[ext_resource type="Texture2D" uid="uid://btowtm2hiyub1" path="res://item/book_asset/books_byBatuhan.png" id="1_83mrp"]
 [ext_resource type="Script" uid="uid://cvv21darnmi7w" path="res://item/item_book.gd" id="1_t4g3k"]
+[ext_resource type="Texture2D" uid="uid://c7l0eyktwyivk" path="res://characters/ground_shadow_final.png" id="2_drmhi"]
+[ext_resource type="Texture2D" uid="uid://f3k4o823smve" path="res://item/book.png" id="2_t4g3k"]
+[ext_resource type="Script" uid="uid://bin1yblj1uu7f" path="res://item/item_float.gd" id="4_ri3nn"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ya3t2"]
-size = Vector2(41, 55)
+size = Vector2(49, 57)
 
 [node name="itemBook" type="Area2D" unique_id=1418758704]
 texture_filter = 1
 script = ExtResource("1_t4g3k")
 
-[node name="BooksByBatuhan" type="Sprite2D" parent="." unique_id=147306089]
-position = Vector2(1, 2)
-scale = Vector2(2, 2)
-texture = ExtResource("1_83mrp")
-region_enabled = true
+[node name="Shadow" type="Sprite2D" parent="." unique_id=602903633]
+modulate = Color(0.5686275, 0.6666667, 0.6509804, 1)
+position = Vector2(0, -50.000004)
+scale = Vector2(0.6484375, 0.8515625)
+texture = ExtResource("2_drmhi")
+
+[node name="BookSprite" type="Sprite2D" parent="." unique_id=147306089]
+position = Vector2(1, 0.5)
+scale = Vector2(1, 1.046875)
+texture = ExtResource("2_t4g3k")
 region_rect = Rect2(130, 0.5, 31, 34)
+script = ExtResource("4_ri3nn")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1282413066]
-position = Vector2(0.5, 1.5)
+position = Vector2(0.5, 0.5)
 shape = SubResource("RectangleShape2D_ya3t2")
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]

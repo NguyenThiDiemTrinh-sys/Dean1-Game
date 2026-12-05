@@ -1,14 +1,28 @@
 [gd_scene format=3 uid="uid://dinjv1fkus4au"]
 
 [ext_resource type="Script" uid="uid://lfxkh0ijh70b" path="res://item/item_shield.gd" id="1_wgtg6"]
+[ext_resource type="Texture2D" uid="uid://diwkxwt63j8cd" path="res://item/shield.png" id="2_02s6m"]
+[ext_resource type="Texture2D" uid="uid://c7l0eyktwyivk" path="res://characters/ground_shadow_final.png" id="2_864xc"]
+[ext_resource type="Script" uid="uid://bin1yblj1uu7f" path="res://item/item_float.gd" id="3_tvqab"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_ya3t2"]
-radius = 20.09975
+radius = 23.0
 
 [node name="itemShield" type="Area2D" unique_id=480354175]
 script = ExtResource("1_wgtg6")
 
+[node name="Shadow" type="Sprite2D" parent="." unique_id=643340723]
+modulate = Color(0.5686275, 0.6666667, 0.6509804, 1)
+position = Vector2(0, -42)
+scale = Vector2(0.5703125, 0.74999994)
+texture = ExtResource("2_864xc")
+
+[node name="ShieldSprite" type="Sprite2D" parent="." unique_id=459159445]
+texture = ExtResource("2_02s6m")
+script = ExtResource("3_tvqab")
+
 [node name="Label" type="Label" parent="." unique_id=317205980]
+visible = false
 offset_left = -27.0
 offset_top = -28.0
 offset_right = 28.0
