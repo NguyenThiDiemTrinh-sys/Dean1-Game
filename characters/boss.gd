@@ -124,8 +124,7 @@ func generate_symbols(amount: int):
 		
 		var label = Label.new()
 		label.text = random_symbol
-		label.add_theme_font_size_override("font_size", 40)
-		label.add_theme_color_override("font_color", Color.BLACK)
+		label.label_settings = preload("res://characters/enemy_symbol_style.tres")
 		symbol_container.add_child(label)
 
 func check_symbol(drawn_symbol: String) -> bool:
@@ -168,19 +167,32 @@ func advance_phase():
 
 # logic phase 2
 func start_phase_2():
-	is_invulnerable = true
-	current_symbols.clear()
-	minions_alive = 5
-	update_shield_status_text()
-	queue_redraw()
-	
+	var arena = get_parent()
 	var mob_pool = [NORMAL_MOB, RANGED_MOB, BOMBER_MOB]
+
+	current_symbols.clear()
+	minions_alive = 0
+
 	for i in range(5):
+		var angle = i * TAU / 5.0
+		var spawn_pos = global_position + Vector2.RIGHT.rotated(angle) * 320.0
+
+		if not arena.is_valid_spawn_position(spawn_pos):
+			continue
+
 		var minion = mob_pool.pick_random().instantiate()
-		var angle = i * (2.0 * PI / 5.0)
-		minion.global_position = global_position + Vector2.RIGHT.rotated(angle) * 320.0
+		minion.position = arena.to_local(spawn_pos)
 		minion.tree_exited.connect(_on_minion_exited)
-		get_parent().add_child(minion)
+		arena.add_child(minion)
+		minions_alive += 1
+
+	is_invulnerable = minions_alive > 0
+	if is_invulnerable:
+		update_shield_status_text()
+	else:
+		generate_symbols(6)
+
+	queue_redraw()
 		
 #Phase 3
 func start_phase_3_loop():

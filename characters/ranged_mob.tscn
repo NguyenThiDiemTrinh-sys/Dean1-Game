@@ -20,10 +20,11 @@ position = Vector2(0, -26)
 shape = SubResource("CapsuleShape2D_y45j1")
 
 [node name="SymbolContainer" type="HBoxContainer" parent="." unique_id=708237406]
+z_index = 1
 offset_left = -28.0
-offset_top = -147.5
+offset_top = -152.5
 offset_right = 26.0
-offset_bottom = -107.5
+offset_bottom = -112.5
 alignment = 1
 
 [node name="HitBox" type="Area2D" parent="." unique_id=2104030682]

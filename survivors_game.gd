@@ -25,8 +25,11 @@ var is_drawing = false
 var stroke_points = [] #mảng lưu trữ toạ độ của nét vẽ
 var kill_count = 0 #đếm số quái chết để spawn item
 var is_boss_fight = false # Dùng để tắt rớt item khi đang đánh Boss
+@onready var book_arrow: Sprite2D = $UI/BookArrow
+var tracked_book: Node2D
 
 func _ready():
+	book_arrow.hide()
 	AudioManager.play_gameplay()
 	player.health_changed.connect(_on_player_health_changed)
 	player.player_died.connect(_on_player_died)
@@ -39,6 +42,32 @@ func _ready():
 func _process(delta):
 	if not is_boss_fight and not boss_timer.is_stopped():
 		boss_progress_bar.value = boss_timer.wait_time - boss_timer.time_left
+	_update_book_arrow()
+
+func _update_book_arrow() -> void:
+	if not is_instance_valid(tracked_book):
+		book_arrow.hide()
+		return
+
+	var screen_rect := get_viewport().get_visible_rect()
+	var book_on_screen := tracked_book.get_global_transform_with_canvas().origin
+
+	if screen_rect.has_point(book_on_screen):
+		book_arrow.hide()
+		return
+
+	var center := screen_rect.get_center()
+	var offset := book_on_screen - center
+	var vertical_margin := 136.0 if offset.y < 0.0 else 60.0
+	var half_size := (screen_rect.size * 0.5 - Vector2(60.0, vertical_margin)).max(Vector2.ONE)
+	var edge_scale := maxf(
+		absf(offset.x) / half_size.x,
+		absf(offset.y) / half_size.y
+	)
+
+	book_arrow.position = center + offset / edge_scale
+	book_arrow.rotation = offset.angle() + PI
+	book_arrow.show()
 	
 func _on_player_health_changed(new_health):
 	for i in range(health_icons.get_child_count()):
@@ -194,11 +223,11 @@ func _on_boss_timer_timeout() -> void:
 	
 	if is_instance_valid(player):
 		var summon_book = item_book_scene.instantiate()
-		summon_book.global_position = book_spawn_point.global_position
-		summon_book.make_attract_mode() 
-		
+		summon_book.position = to_local(book_spawn_point.global_position)
 		summon_book.book_picked_up.connect(_on_summon_book_picked_up)
 		add_child(summon_book)
+		summon_book.make_attract_mode()
+		tracked_book = summon_book
 
 func is_valid_spawn_position(world_pos: Vector2) -> bool:
 	var cell = dungeon_map.local_to_map(
@@ -232,6 +261,8 @@ func find_spawn_position() -> Variant:
 	return null
   
 func _on_summon_book_picked_up() -> void:
+	tracked_book = null
+	book_arrow.hide()
 	AudioManager.play_boss()
 	print("=== ĐÃ CHẠM SÁCH! QUÉT SẠCH QUÁI & BOSS XUẤT HIỆN! ===")
 	boss_progress_bar.hide()

@@ -19,10 +19,11 @@ position = Vector2(0, -26)
 shape = SubResource("CircleShape2D_ya3t2")
 
 [node name="SymbolContainer" type="HBoxContainer" parent="." unique_id=708237406]
+z_index = 1
 offset_left = -28.0
-offset_top = -143.66644
+offset_top = -152.33298
 offset_right = 26.0
-offset_bottom = -103.66644
+offset_bottom = -112.33298
 alignment = 1
 
 [node name="ExplosionZone" type="Area2D" parent="." unique_id=2104030682]

@@ -56,10 +56,11 @@ position = Vector2(0, -16)
 shape = SubResource("CircleShape2D_ya3t2")
 
 [node name="SymbolContainer" type="HBoxContainer" parent="." unique_id=708237406]
+z_index = 1
 offset_left = -28.0
-offset_top = -145.0
+offset_top = -149.0
 offset_right = 26.0
-offset_bottom = -105.0
+offset_bottom = -109.0
 alignment = 1
 
 [node name="HitBox" type="Area2D" parent="." unique_id=2104030682]

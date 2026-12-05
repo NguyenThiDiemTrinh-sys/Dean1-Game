@@ -28,8 +28,7 @@ func generate_symbols():
 		var label = Label.new()
 		label.text = random_symbol
 		
-		label.add_theme_font_size_override("font_size", 40)#chỉnh kích thước với màu kí hiệu nữa sửa sau
-		label.add_theme_color_override("font_color", Color.BLACK)
+		label.label_settings = preload("res://characters/enemy_symbol_style.tres")
 		
 		symbol_container.add_child(label)
 	
