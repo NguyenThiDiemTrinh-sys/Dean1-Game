@@ -288,3 +288,13 @@ func die():
 func _on_hit_box_body_entered(body: Node2D) -> void:
 	if body.has_method("take_damage"):
 		body.take_damage()
+		
+		# Đẩy lùi người chơi ra xa khỏi thân Boss (kể cả khi đang bật Khiên vẫn đẩy để tránh bị kẹt)
+		if body.has_method("apply_knockback"):
+			var push_force = 1500.0 if move_state == MoveState.DASH else 1100.0
+			body.apply_knockback(global_position, push_force)
+			
+		# Nếu Boss vừa Dash húc trúng thì dừng cú Dash ngay để không ủi đè lên player
+		if move_state == MoveState.DASH:
+			move_state = MoveState.CHASE
+			action_timer = 3.0
