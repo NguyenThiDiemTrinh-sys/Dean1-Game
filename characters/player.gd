@@ -39,6 +39,8 @@ var shield_time_left = 0.0
 var walk_speed = 600
 var run_speed = 1000
 
+var knockback_velocity = Vector2.ZERO # Vận tốc bị đẩy lùi khi trúng đòn Boss
+
 #2 hàm bổ sung cho thanh thời gian của khiên
 func _ready():
 	animated_sprite.frame_changed.connect(_on_frame_changed)
@@ -64,7 +66,10 @@ func _physics_process(delta):
 	if Input.is_action_pressed("run"):
 		current_speed = run_speed
 		
-	if is_hurt:
+	if knockback_velocity.length() > 10.0:
+		velocity = knockback_velocity
+		knockback_velocity = knockback_velocity.move_toward(Vector2.ZERO, 3200.0 * delta)
+	elif is_hurt:
 		velocity = Vector2.ZERO # Bị thương thì vấp ngã đứng im
 	elif is_attacking:
 		velocity = direction * (current_speed * 0.3) # Đang đánh thì tốc độ di chuyển còn 30%
@@ -281,3 +286,10 @@ func is_enemy_on_screen(enemy: Node2D) -> bool:
 	var screen_rect = get_viewport().get_visible_rect()
 	var enemy_screen_pos = enemy.get_global_transform_with_canvas().origin #tính toạ độ của quái và toạ độ của camera
 	return screen_rect.has_point(enemy_screen_pos)
+	
+# Hàm nhận lực đẩy lùi từ tâm Boss đẩy ra phía Player
+func apply_knockback(source_position: Vector2, force: float = 1200.0):
+	var push_dir = source_position.direction_to(global_position)
+	if push_dir == Vector2.ZERO:
+		push_dir = Vector2.DOWN # Phòng trường hợp 2 tâm trùng khít nhau
+	knockback_velocity = push_dir * force

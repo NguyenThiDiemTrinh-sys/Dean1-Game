@@ -7,7 +7,7 @@
 radius = 55.081757
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_xbp1l"]
-radius = 56.801403
+radius = 60.20531
 
 [node name="Boss" type="CharacterBody2D" unique_id=1505903905 groups=["boss", "enemies"]]
 scale = Vector2(5, 5)
@@ -18,7 +18,6 @@ unique_name_in_owner = true
 modulate = Color(0.9999998, 0.19646385, 0.89721006, 1)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1302507979]
-visible = false
 position = Vector2(0, -26)
 shape = SubResource("CircleShape2D_ya3t2")
 
@@ -34,7 +33,6 @@ alignment = 1
 [node name="HitBox" type="Area2D" parent="." unique_id=2104030682]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="HitBox" unique_id=1796590942]
-visible = false
 position = Vector2(0, -28)
 shape = SubResource("CircleShape2D_xbp1l")
 debug_color = Color(0.997397, 0.32770485, 0.42794555, 0.38431373)
