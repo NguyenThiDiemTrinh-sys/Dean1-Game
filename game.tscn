@@ -535,7 +535,7 @@ scale = Vector2(4.7187514, 4.343755)
 texture = SubResource("GradientTexture2D_rf7yd")
 
 [node name="BossTimer" type="Timer" parent="." unique_id=561499950]
-wait_time = 20.0
+wait_time = 180.0
 one_shot = true
 autostart = true
 
