@@ -118,17 +118,6 @@ mouse_filter = 2
 texture = ExtResource("6_w44g7")
 expand_mode = 1
 
-[node name="Eyes" type="TextureRect" parent="Artwork" unique_id=1751285500]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
-texture = ExtResource("8_g8g3n")
-expand_mode = 1
-
 [node name="Beam" type="TextureRect" parent="Artwork" unique_id=1317943833]
 layout_mode = 1
 anchors_preset = 15
@@ -138,6 +127,17 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 texture = ExtResource("5_iotk1")
+expand_mode = 1
+
+[node name="Eyes" type="TextureRect" parent="Artwork" unique_id=1751285500]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("8_g8g3n")
 expand_mode = 1
 
 [node name="Logo" type="TextureRect" parent="Artwork" unique_id=208757590]
