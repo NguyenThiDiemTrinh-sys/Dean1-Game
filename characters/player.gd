@@ -32,6 +32,18 @@ signal player_died
 
 var health = 3 
 var is_hurt = false
+const HIT_STUN_DURATION := 0.15
+const HIT_INVULNERABILITY_DURATION := 1.2
+const HIT_FLASH_INTERVAL := 0.16
+
+const ENEMY_LAYER := 3
+const PLAYER_SOLID_LAYER := 4
+
+var is_passing_through_enemies := false
+
+var hit_stun_left := 0.0
+var hit_invulnerability_left := 0.0
+
 var is_transitioning = false
 var is_attacking = false # Khóa di chuyển khi đang vẽ/đánh
 var last_attack_animation: StringName
@@ -66,6 +78,8 @@ func _process(delta):
 			queue_redraw()
 
 func _physics_process(delta):
+	_update_hit_timers(delta)
+	_update_enemy_collision()
 	var direction = Input.get_vector("move_left", "move_right", "move_up", "move_down")
 	
 	# Kiểm tra xem có đang đè phím chạy không (cần setup "run" trong Input Map)
@@ -76,8 +90,8 @@ func _physics_process(delta):
 	if knockback_velocity.length() > 10.0:
 		velocity = knockback_velocity
 		knockback_velocity = knockback_velocity.move_toward(Vector2.ZERO, 3200.0 * delta)
-	elif is_hurt:
-		velocity = Vector2.ZERO # Bị thương thì vấp ngã đứng im
+	elif hit_stun_left > 0.0:
+		velocity = Vector2.ZERO
 	elif is_attacking:
 		velocity = direction * (current_speed * 0.3) # Đang đánh thì tốc độ di chuyển còn 30%
 	else:
@@ -85,36 +99,23 @@ func _physics_process(delta):
 		
 	move_and_slide()
 	
-	if not is_hurt and not is_transitioning and not is_attacking:
-		if velocity.length() > 0.0:
-			if current_speed == run_speed:
-				# Nếu đang đi bộ (walking2) mà đột ngột nhấn Shift -> Kích hoạt chuyển cảnh
-				if $AnimatedSprite2D.animation == "walking2":
-					is_transitioning = true
-					$AnimatedSprite2D.play("walk_to_run_down")
-					
-					# Code sẽ dừng ở đây để đợi 4 frame chuyển tiếp chạy xong
-					await $AnimatedSprite2D.animation_finished 
-					is_transitioning = false # Mở khóa lại
-				
-				# Sau khi mở khóa, tiếp tục phát loop chạy nhanh
-				if not is_transitioning:
-					$AnimatedSprite2D.play("running")
-			elif current_speed == walk_speed:
-				if $AnimatedSprite2D.animation == "running":
-					is_transitioning = true
-					$AnimatedSprite2D.play("run_to_walk_down")
-					
-					# Code sẽ dừng ở đây để đợi 4 frame chuyển tiếp chạy xong
-					await $AnimatedSprite2D.animation_finished 
-					is_transitioning = false # Mở khóa lại
-				# Sau khi mở khóa, tiếp tục phát loop chạy nhanh
-				if not is_transitioning:
-					$AnimatedSprite2D.play("walking2")
-			else:
-				$AnimatedSprite2D.play("walking2")
+	if is_hurt or is_transitioning or is_attacking:
+		return
+
+	if velocity.is_zero_approx():
+		animated_sprite.play(&"idle")
+	elif current_speed == run_speed:
+		if animated_sprite.animation == &"walking2":
+			is_transitioning = true
+			animated_sprite.play(&"walk_to_run_down")
 		else:
-			$AnimatedSprite2D.play("idle")
+			animated_sprite.play(&"running")
+	else:
+		if animated_sprite.animation == &"running":
+			is_transitioning = true
+			animated_sprite.play(&"run_to_walk_down")
+		else:
+			animated_sprite.play(&"walking2")
 
 func _on_frame_changed():
 	# Không phát tiếng bước chân khi nhân vật đứng yên
@@ -156,29 +157,26 @@ func play_magic_blast():
 	magic_blast_audio.pitch_scale = randf_range(0.95, 1.05)
 	magic_blast_audio.play()
 
-func take_damage():
-	play_hurt()
-	if is_shielded == true: #này của item khiên
+func take_damage() -> void:
+	if health <= 0 or is_shielded or has_hit_invulnerability():
 		return
-	if is_hurt: 
-		return
+
+	hit_invulnerability_left = HIT_INVULNERABILITY_DURATION
+	hit_stun_left = HIT_STUN_DURATION
 	is_attacking = false
 	attack_animation_queued = false
-	health -= 1 
-	health_changed.emit(health) 
+
+	play_hurt()
+	health -= 1
+	health_changed.emit(health)
+
 	if health <= 0:
 		player_died.emit()
 		die()
-	else:
-		# Bật trạng thái bị thương và phát animation
-		is_hurt = true
-		$AnimatedSprite2D.play("hurt2")
-		
-		# Yêu cầu code đợi cho đến khi animation "hurt" chạy xong hoàn toàn
-		await $AnimatedSprite2D.animation_finished
-		
-		# Tắt trạng thái bị thương để nhân vật có thể đi lại bình thường
-		is_hurt = false
+		return
+
+	is_hurt = true
+	animated_sprite.play("hurt2")
 		
 func die():
 	print("Game Over!")
@@ -219,6 +217,12 @@ func play_random_attack_animation() -> void:
 	animated_sprite.play(last_attack_animation)
 
 func _on_attack_animation_finished() -> void:
+	if animated_sprite.animation == &"hurt2":
+		is_hurt = false
+		return
+	if is_transitioning:
+		is_transitioning = false
+		return
 	if not is_attacking:
 		return
 
@@ -298,3 +302,41 @@ func apply_knockback(source_position: Vector2, force: float = 1200.0):
 	if push_dir == Vector2.ZERO:
 		push_dir = Vector2.DOWN # Phòng trường hợp 2 tâm trùng khít nhau
 	knockback_velocity = push_dir * force
+	
+func has_hit_invulnerability() -> bool:
+	return hit_invulnerability_left > 0.0
+
+
+func _update_hit_timers(delta: float) -> void:
+	hit_stun_left = maxf(0.0, hit_stun_left - delta)
+
+	if not has_hit_invulnerability():
+		return
+
+	hit_invulnerability_left = maxf(0.0, hit_invulnerability_left - delta)
+
+	if not has_hit_invulnerability():
+		animated_sprite.self_modulate.a = 1.0
+		return
+
+	var elapsed := HIT_INVULNERABILITY_DURATION - hit_invulnerability_left
+	var flash_step := floori(elapsed / HIT_FLASH_INTERVAL)
+	animated_sprite.self_modulate.a = 0.45 if flash_step % 2 == 0 else 1.0
+	
+func _update_enemy_collision() -> void:
+	var should_pass := has_hit_invulnerability()
+
+	if is_passing_through_enemies and not should_pass:
+		var body_shape: CollisionShape2D = $CollisionShape2D
+		var query := PhysicsShapeQueryParameters2D.new()
+		query.shape = body_shape.shape
+		query.transform = body_shape.global_transform
+		query.collision_mask = 1 << (ENEMY_LAYER - 1)
+		should_pass = not get_world_2d().direct_space_state.intersect_shape(query, 1).is_empty()
+
+	if should_pass == is_passing_through_enemies:
+		return
+
+	is_passing_through_enemies = should_pass
+	set_collision_mask_value(ENEMY_LAYER, not should_pass)
+	set_collision_layer_value(PLAYER_SOLID_LAYER, not should_pass)

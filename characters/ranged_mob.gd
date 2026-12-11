@@ -44,11 +44,24 @@ func _physics_process(delta):
 			velocity = Vector2.ZERO 
 			
 		move_and_slide()
+		if $HitBox.overlaps_body(player):
+			_try_contact_hit(player)
 
-func _on_hit_box_body_shape_entered(body_rid: RID, body: Node2D, body_shape_index: int, local_shape_index: int) -> void:
-	if body.has_method("take_damage"):
-		body.take_damage()
-		queue_free()
+func _on_hit_box_body_shape_entered(
+	_body_rid: RID, body: Node2D, _body_shape_index: int, _local_shape_index: int
+) -> void:
+	_try_contact_hit(body)
+
+
+func _try_contact_hit(body: Node2D) -> void:
+	if is_queued_for_deletion() or not body.has_method("take_damage"):
+		return
+
+	if body.has_method("has_hit_invulnerability") and body.has_hit_invulnerability():
+		return
+
+	body.take_damage()
+	queue_free()
 		
 func check_symbol(drawn_symbol: String) -> bool: #cơ chế bị đánh của quái
 	# Nếu quái không có ký hiệu nào, bỏ qua

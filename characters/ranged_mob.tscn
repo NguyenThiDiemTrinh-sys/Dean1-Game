@@ -13,6 +13,8 @@ height = 153.49998
 
 [node name="RangedMob" type="CharacterBody2D" unique_id=1505903905 groups=["enemies"]]
 scale = Vector2(0.8, 0.8)
+collision_layer = 4
+collision_mask = 13
 script = ExtResource("1_yuueu")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1302507979]
@@ -28,6 +30,7 @@ offset_bottom = -112.5
 alignment = 1
 
 [node name="HitBox" type="Area2D" parent="." unique_id=2104030682]
+collision_mask = 2
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="HitBox" unique_id=1796590942]
 position = Vector2(0, -28)

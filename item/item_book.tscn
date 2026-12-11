@@ -10,6 +10,7 @@ size = Vector2(49, 57)
 
 [node name="itemBook" type="Area2D" unique_id=1418758704]
 texture_filter = 1
+collision_mask = 2
 script = ExtResource("1_t4g3k")
 
 [node name="Shadow" type="Sprite2D" parent="." unique_id=602903633]

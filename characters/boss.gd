@@ -51,7 +51,13 @@ func _physics_process(delta):
 		if global_position.distance_to(player.global_position) <= wake_distance:
 			wake_up()
 		return
-	
+	if (
+		not player.has_hit_invulnerability()
+		and not player.is_shielded
+		and $HitBox.overlaps_body(player)
+	):
+		_on_hit_box_body_entered(player)
+		
 	if current_state == State.PHASE_3:
 		velocity = Vector2.ZERO
 		if laser_state == LaserState.FIRING: #kiểm tra player có đứng trong vùng của laser không
@@ -173,9 +179,10 @@ func start_phase_2():
 	current_symbols.clear()
 	minions_alive = 0
 
+	var boss_center: Vector2 = $CollisionShape2D.global_position
 	for i in range(5):
 		var angle = i * TAU / 5.0
-		var spawn_pos = global_position + Vector2.RIGHT.rotated(angle) * 320.0
+		var spawn_pos = boss_center + Vector2.RIGHT.rotated(angle) * 460.0
 
 		if not arena.is_valid_spawn_position(spawn_pos):
 			continue
@@ -298,15 +305,20 @@ func die():
 	queue_free()
 
 func _on_hit_box_body_entered(body: Node2D) -> void:
-	if body.has_method("take_damage"):
-		body.take_damage()
-		
-		# Đẩy lùi người chơi ra xa khỏi thân Boss (kể cả khi đang bật Khiên vẫn đẩy để tránh bị kẹt)
-		if body.has_method("apply_knockback"):
-			var push_force = 1500.0 if move_state == MoveState.DASH else 1100.0
-			body.apply_knockback(global_position, push_force)
-			
-		# Nếu Boss vừa Dash húc trúng thì dừng cú Dash ngay để không ủi đè lên player
-		if move_state == MoveState.DASH:
-			move_state = MoveState.CHASE
-			action_timer = 3.0
+	if not body.has_method("take_damage"):
+		return
+
+	var was_invulnerable: bool = (
+		body.has_method("has_hit_invulnerability")
+		and body.has_hit_invulnerability()
+	)
+
+	body.take_damage()
+
+	if not was_invulnerable and body.has_method("apply_knockback"):
+		var push_force := 1500.0 if move_state == MoveState.DASH else 1100.0
+		body.apply_knockback(global_position, push_force)
+
+	if move_state == MoveState.DASH:
+		move_state = MoveState.CHASE
+		action_timer = 3.0
