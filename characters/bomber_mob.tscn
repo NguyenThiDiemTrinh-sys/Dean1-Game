@@ -13,6 +13,8 @@ radius = 268.6675
 [node name="BomberMob" type="CharacterBody2D" unique_id=1505903905 groups=["enemies"]]
 position = Vector2(1, 1)
 scale = Vector2(1.5, 1.5)
+collision_layer = 4
+collision_mask = 13
 script = ExtResource("1_gx1lp")
 
 [node name="Shadow" type="Sprite2D" parent="." unique_id=90470467]
@@ -34,6 +36,7 @@ offset_bottom = -112.33298
 alignment = 1
 
 [node name="ExplosionZone" type="Area2D" parent="." unique_id=2104030682]
+collision_mask = 2
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="ExplosionZone" unique_id=1796590942]
 position = Vector2(-0.6666667, -24.666668)

@@ -9,6 +9,7 @@
 radius = 23.021729
 
 [node name="itemHeart" type="Area2D" unique_id=2118113506]
+collision_mask = 2
 script = ExtResource("1_wy0tp")
 
 [node name="Shadow" type="Sprite2D" parent="." unique_id=328238292]

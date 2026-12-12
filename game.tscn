@@ -17,6 +17,8 @@
 [ext_resource type="FontFile" uid="uid://bdix12ldp8il6" path="res://fonts/PottaOne-Regular.ttf" id="9_potta"]
 [ext_resource type="PackedScene" uid="uid://dwa86aqtxfla" path="res://tutorial.tscn" id="10_hve3p"]
 [ext_resource type="PackedScene" uid="uid://gwqh5cwpfs2h" path="res://pause_menu.tscn" id="11_mfdv2"]
+[ext_resource type="Shader" uid="uid://lhlqix7s0bj3" path="res://stair_seal.gdshader" id="18_rvswv"]
+[ext_resource type="Shader" uid="uid://ccw4xougwbd0s" path="res://decorations/the_seal.gdshader" id="19_seal"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_4blpb"]
 texture = ExtResource("4_mfdv2")
@@ -161,8 +163,10 @@ sources/0 = SubResource("TileSetAtlasSource_fc0e3")
 sources/1 = SubResource("TileSetAtlasSource_7jktm")
 sources/2 = SubResource("TileSetAtlasSource_eow3j")
 
-[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_trr1b"]
-blend_mode = 1
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_summoning_seal"]
+resource_local_to_scene = true
+shader = ExtResource("19_seal")
+shader_parameter/charge = 0.0
 
 [sub_resource type="Gradient" id="Gradient_ryrav"]
 offsets = PackedFloat32Array(0.006024096, 0.7891566)
@@ -215,6 +219,25 @@ texture_margin_top = 16.0
 texture_margin_right = 16.0
 texture_margin_bottom = 16.0
 modulate_color = Color(0.54901963, 0.20784314, 0.21568628, 1)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_trr1b"]
+size = Vector2(1028, 223)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_e8heu"]
+resource_local_to_scene = true
+shader = ExtResource("18_rvswv")
+shader_parameter/seal_color = Color(0.45, 0.8166666, 1, 0.8784314)
+shader_parameter/speed = 0.3550000168625
+shader_parameter/seal_opacity = 1.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_rvswv"]
+shader = ExtResource("18_rvswv")
+shader_parameter/seal_color = Color(0.45, 0.8166666, 1, 0.8784314)
+shader_parameter/speed = 0.40400001919
+shader_parameter/seal_opacity = 1.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_t4o4o"]
+size = Vector2(1014, 112)
 
 [node name="Game" type="Node2D" unique_id=571230464]
 y_sort_enabled = true
@@ -379,7 +402,7 @@ z_index = -1
 [node name="TheSeal" type="Sprite2D" parent="Decorations" unique_id=885640702]
 modulate = Color(1, 1, 1, 0.8039216)
 z_index = -1
-material = SubResource("CanvasItemMaterial_trr1b")
+material = SubResource("ShaderMaterial_summoning_seal")
 position = Vector2(511, -7304.0005)
 scale = Vector2(1, 0.8776042)
 texture = ExtResource("5_7jktm")
@@ -387,6 +410,7 @@ texture = ExtResource("5_7jktm")
 [node name="PointLight2D" type="PointLight2D" parent="Decorations/TheSeal" unique_id=2104813645]
 scale = Vector2(6.687501, 5.5370903)
 color = Color(1, 0.84313726, 0.41568628, 1)
+energy = 0.0
 range_item_cull_mask = 2
 texture = SubResource("GradientTexture2D_trr1b")
 texture_scale = 2.0
@@ -593,10 +617,54 @@ text = "Main Menu"
 position = Vector2(509, -956)
 
 [node name="BossSpawnPoint" type="Marker2D" parent="." unique_id=1753567155]
-position = Vector2(514, -7042)
+position = Vector2(514, -7297)
 
 [node name="PauseMenu" parent="." unique_id=182357874 instance=ExtResource("11_mfdv2")]
 visible = false
+
+[node name="StairSeal" type="StaticBody2D" parent="." unique_id=733112548]
+position = Vector2(512, -1023)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StairSeal" unique_id=1168009334]
+position = Vector2(0, -107.5)
+shape = SubResource("RectangleShape2D_trr1b")
+
+[node name="ColorRect" type="ColorRect" parent="StairSeal/CollisionShape2D" unique_id=623799931]
+material = SubResource("ShaderMaterial_e8heu")
+offset_left = -509.0
+offset_top = -108.5
+offset_right = 511.0
+offset_bottom = 106.5
+pivot_offset_ratio = Vector2(0.5, 0.5)
+mouse_filter = 2
+color = Color(0.4512, 0.8582399, 0.96, 0.49411765)
+
+[node name="BossRoomGate" type="StaticBody2D" parent="." unique_id=78495527]
+visible = false
+position = Vector2(512, -6054)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BossRoomGate" unique_id=585978567]
+position = Vector2(0, -107.5)
+shape = SubResource("RectangleShape2D_trr1b")
+disabled = true
+
+[node name="ColorRect" type="ColorRect" parent="BossRoomGate/CollisionShape2D" unique_id=349145448]
+material = SubResource("ShaderMaterial_rvswv")
+offset_left = -509.0
+offset_top = -108.5
+offset_right = 511.0
+offset_bottom = 106.5
+pivot_offset_ratio = Vector2(0.5, 0.5)
+mouse_filter = 2
+color = Color(0.4512, 0.8582399, 0.96, 0.49411765)
+
+[node name="BossRoomTrigger" type="Area2D" parent="." unique_id=1050534828]
+position = Vector2(512, -6251)
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BossRoomTrigger" unique_id=1097035851]
+position = Vector2(0, -284)
+shape = SubResource("RectangleShape2D_t4o4o")
 
 [connection signal="timeout" from="SpawnTimer" to="." method="_on_spawn_timer_timeout"]
 [connection signal="pressed" from="GameOver/RetryButton" to="." method="_on_retry_button_pressed"]
@@ -605,3 +673,4 @@ visible = false
 [connection signal="timeout" from="BossTimer" to="." method="_on_boss_timer_timeout"]
 [connection signal="pressed" from="Victory/RetryButton" to="." method="_on_retry_button_pressed"]
 [connection signal="pressed" from="Victory/MainMenu" to="." method="_on_main_menu_pressed"]
+[connection signal="body_entered" from="BossRoomTrigger" to="." method="_on_boss_room_trigger_body_entered"]

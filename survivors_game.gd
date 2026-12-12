@@ -1,5 +1,8 @@
 extends Node2D
 
+const SUMMONING_MOTE_TEXTURE = preload("res://smoke_explosion/circle_32.png")
+const SUMMONING_SMOKE_SCENE = preload("res://smoke_explosion/smoke_explosion.tscn")
+
 var normal_mob_scene = preload("res://characters/mob.tscn")
 var ranged_mob_scene = preload("res://characters/ranged_mob.tscn") 
 var bomber_mob_scene = preload("res://characters/bomber_mob.tscn")
@@ -247,6 +250,7 @@ func is_valid_spawn_position(world_pos: Vector2) -> bool:
 func find_spawn_position() -> Variant:
 	var max_attempts = 30
 	var spawn_distance = 1000.0
+	var survival_min_y: float = $StairSeal.global_position.y + 64.0
 
 	for i in range(max_attempts):
 		var angle = randf() * TAU
@@ -255,7 +259,7 @@ func find_spawn_position() -> Variant:
 		var spawn_pos = player.global_position \
 			+ direction * spawn_distance
 
-		if is_valid_spawn_position(spawn_pos):
+		if spawn_pos.y > survival_min_y and is_valid_spawn_position(spawn_pos):
 			return spawn_pos
 
 	return null
@@ -263,20 +267,22 @@ func find_spawn_position() -> Variant:
 func _on_summon_book_picked_up() -> void:
 	tracked_book = null
 	book_arrow.hide()
-	AudioManager.play_boss()
-	print("=== ĐÃ CHẠM SÁCH! QUÉT SẠCH QUÁI & BOSS XUẤT HIỆN! ===")
 	boss_progress_bar.hide()
-	if is_instance_valid(player):
-		var camera = player.get_node_or_null("Camera2D")
-		if is_instance_valid(camera):
-			var cam_tween = create_tween()
-			cam_tween.tween_property(camera, "zoom", Vector2(0.35, 0.35), 1.5).set_trans(Tween.TRANS_SINE)
-			
-		var new_boss = boss_scene.instantiate()
-		new_boss.global_position = boss_spawn_point.global_position
-		new_boss.boss_defeated.connect(_on_boss_defeated)
-		
-		call_deferred("add_child", new_boss)
+
+	var seal_collision: CollisionShape2D = $StairSeal/CollisionShape2D
+	var seal_visual: ColorRect = $StairSeal/CollisionShape2D/ColorRect
+	var seal_material := seal_visual.material as ShaderMaterial
+
+	# Sóng quét của sách chạy trong 0,5 giây.
+	await get_tree().create_timer(0.5, false).timeout
+
+	var fade := create_tween()
+	fade.tween_property(seal_material, "shader_parameter/seal_opacity", 0.0, 0.35)
+	await fade.finished
+
+	seal_visual.hide()
+	seal_collision.set_deferred("disabled", true)
+	AudioManager.stop_bgm()
 
 func _on_boss_defeated():
 	AudioManager.play_victory()
@@ -308,3 +314,105 @@ func clear_drawing():
 
 func _on_pause_button_pressed() -> void:
 	$PauseMenu.open_pause()
+
+
+func _on_boss_room_trigger_body_entered(body: Node2D) -> void:
+	if body != player:
+		return
+
+	$BossRoomTrigger.set_deferred("monitoring", false)
+
+	var gate_visual: ColorRect = $BossRoomGate/CollisionShape2D/ColorRect
+	var gate_material := gate_visual.material as ShaderMaterial
+
+	gate_material.set_shader_parameter("seal_opacity", 0.0)
+	$BossRoomGate.show()
+	$BossRoomGate/CollisionShape2D.set_deferred("disabled", false)
+
+	var fade := create_tween()
+	fade.set_trans(Tween.TRANS_SINE)
+	fade.tween_property(gate_material, "shader_parameter/seal_opacity", 1.0, 0.45)
+	await fade.finished
+	await _play_summoning_intro()
+	print("Player đã vào phòng boss")
+
+
+func _play_summoning_intro() -> void:
+	var seal: Sprite2D = $Decorations/TheSeal
+	var seal_light: PointLight2D = $Decorations/TheSeal/PointLight2D
+	var seal_material := seal.material as ShaderMaterial
+	var player_camera: Camera2D = $Player/Camera2D
+	var spawn_position: Vector2 = boss_spawn_point.global_position
+	var focus := seal.global_position.lerp(spawn_position, 0.5)
+	var intro_camera := Camera2D.new()
+	intro_camera.zoom = player_camera.zoom
+	intro_camera.position = to_local(player_camera.get_screen_center_position())
+	add_child(intro_camera)
+	intro_camera.make_current()
+
+	var pan := create_tween().set_trans(Tween.TRANS_SINE)
+	pan.tween_property(intro_camera, "global_position", focus, 0.55)
+	await pan.finished
+
+	var charge_duration := 1.45
+	var charge := create_tween().set_parallel().set_trans(Tween.TRANS_SINE)
+	var tint_seal := func(amount: float) -> void:
+		seal_material.set_shader_parameter("charge", amount)
+	charge.tween_method(tint_seal, 0.0, 1.0, charge_duration)
+	charge.tween_property(seal_light, "energy", 1.65, charge_duration - 0.25).set_delay(0.25)
+	var motes := _add_summoning_motes(charge, seal.global_position, charge_duration)
+	await charge.finished
+	motes.queue_free()
+
+	var smoke = SUMMONING_SMOKE_SCENE.instantiate()
+	smoke.position = to_local(spawn_position)
+	add_child(smoke)
+	var boss = boss_scene.instantiate()
+	boss.position = to_local(spawn_position)
+	boss.boss_defeated.connect(_on_boss_defeated)
+	add_child(boss)
+	AudioManager.play_boss()
+
+	var fight_zoom := Vector2(0.35, 0.35)
+	var reveal := create_tween().set_parallel().set_trans(Tween.TRANS_SINE)
+	reveal.tween_property(seal_light, "energy", 1.0, 0.45)
+	reveal.tween_property(intro_camera, "zoom", fight_zoom, 1.5)
+	var follow_player := func(weight: float) -> void:
+		intro_camera.global_position = focus.lerp(player_camera.global_position, weight)
+	reveal.tween_method(follow_player, 0.0, 1.0, 1.5)
+	await reveal.finished
+	player_camera.zoom = fight_zoom
+	player_camera.make_current()
+	intro_camera.queue_free()
+
+
+func _add_summoning_motes(tween: Tween, seal_position: Vector2, duration: float) -> Node2D:
+	var motes := Node2D.new()
+	add_child(motes)
+
+	var material := CanvasItemMaterial.new()
+	material.blend_mode = CanvasItemMaterial.BLEND_MODE_ADD
+	material.light_mode = CanvasItemMaterial.LIGHT_MODE_UNSHADED
+
+	for index in range(24):
+		var angle := TAU * float(index) / 24.0
+		var radius := randf_range(150.0, 320.0)
+		var delay := randf_range(0.0, 0.40)
+		var mote := Sprite2D.new()
+		mote.texture = SUMMONING_MOTE_TEXTURE
+		mote.material = material
+		mote.scale = Vector2.ONE * randf_range(0.12, 0.28)
+		mote.z_index = 2
+		mote.modulate = Color(1.0, 0.68, 0.22, 0.0)
+		motes.add_child(mote)
+		tween.tween_method(
+			_move_summoning_mote.bind(mote, seal_position, angle, radius),
+			0.0, 1.0, duration - delay
+		).set_delay(delay)
+	return motes
+
+
+func _move_summoning_mote(progress: float, mote: Sprite2D, seal_position: Vector2, angle: float, radius: float) -> void:
+	var spiral := Vector2.from_angle(angle + progress * 1.7) * radius * (1.0 - progress)
+	mote.global_position = seal_position + spiral
+	mote.modulate.a = smoothstep(0.0, 0.20, progress) * (1.0 - smoothstep(0.82, 1.0, progress))
