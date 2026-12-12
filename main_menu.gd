@@ -1,6 +1,9 @@
 extends Control
 
 const SETTING_SCENE = preload("res://setting_menu.tscn")
+const ARTWORK_SIZE := Vector2(1152.0, 648.0)
+
+@onready var artwork: Control = $Artwork
 
 @onready var parallax_layers := {
 	$Artwork/Monsters: 4.0,
@@ -15,6 +18,8 @@ var parallax_offset := Vector2.ZERO
 
 func _ready() -> void:
 	AudioManager.play_menu()
+	resized.connect(_fit_artwork)
+	_fit_artwork()
 
 func _on_play_pressed() -> void:
 	get_tree().change_scene_to_file("res://game.tscn")
@@ -31,3 +36,8 @@ func _process(delta: float) -> void:
 
 	for layer in parallax_layers:
 		layer.position = parallax_offset * parallax_layers[layer]
+		
+func _fit_artwork() -> void:
+	var fit := maxf(size.x / ARTWORK_SIZE.x, size.y / ARTWORK_SIZE.y)
+	artwork.position = (size - ARTWORK_SIZE) * 0.5
+	artwork.scale = Vector2.ONE * fit * 1.05
